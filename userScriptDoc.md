@@ -21,6 +21,7 @@ export const KyoukaScriptMetadata = {
 ```
 
 在用户脚本中 你可以通过Kyouka对象调用一些由扩展提供的方法
+
 1.waitRemoteInit
 
 用于等待网页ContentScript初始化完毕以便提供服务 返回Promise\<void>
