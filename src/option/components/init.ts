@@ -65,6 +65,8 @@ export function initComponentsAndListeners() {
                             break
                         }
                     }
+                    // 删除已有列表项
+                    document.querySelectorAll(`user-script-item[scriptId="${scriptMetadata.id}"]`).forEach(item => item.remove())
                 } else {
                     userScriptsPersist.push({
                         ...scriptMetadata,
@@ -72,7 +74,6 @@ export function initComponentsAndListeners() {
                         enabled: true
                     })
                 }
-                // TODO 更新脚本时会重复创建行
                 await chrome.storage.local.set({ userScripts: userScriptsPersist })
                 const userScriptItem = document.createElement("user-script-item");
                 userScriptItem.setAttribute("scriptName", scriptMetadata.name);
