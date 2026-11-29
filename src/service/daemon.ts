@@ -31,7 +31,6 @@ chrome.runtime.onInstalled.addListener(async (detail) => {
 chrome.runtime.onStartup.addListener(() => {
     chrome.storage.local.get(null).then(async (value) => {
         const mergedConfig = { ...DefaultExtensionConfig, ...value };
-        const isRegisteredGuiScript = (await chrome.scripting.getRegisteredContentScripts({ ids: ["guiScript"] })).length > 0;
         mergedConfig.enableContextMenu ? setupContextMenu() : teardownContextMenu();
         updateAcceptLanguageRule(mergedConfig.changeLanguageLocation)
         const removeCsp = mergedConfig.removeCsp;
@@ -239,7 +238,7 @@ async function ensureUserScripts() {
         const { userScripts = [] } = await chrome.storage.local.get("userScripts") as { userScripts: UserScriptPersist[] }
         const registeredScripts = currentScripts.map(script => script.id)
         for (const script of userScripts) {
-            if (!registeredScripts.includes(script.id)) {
+            if (!registeredScripts.includes(script.id) && script.enabled) {
                 await chrome.userScripts.register([{
                     id: script.id,
                     world: "MAIN",

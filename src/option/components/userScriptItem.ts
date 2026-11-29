@@ -1,6 +1,8 @@
 import type { UserScriptPersist } from "../../types";
 
 export class UserScriptItem extends HTMLElement {
+    private scriptNameText: HTMLSpanElement | null = null;
+    private scriptEnableStateChangeButton: HTMLButtonElement | null = null;
     constructor() {
         super();
     }
@@ -11,23 +13,31 @@ export class UserScriptItem extends HTMLElement {
         const scriptName = this.getAttribute("scriptName")!;
         const scriptVersion = this.getAttribute("scriptVersion")!;
         const scriptDescription = this.getAttribute("scriptDescription")!;
+        const scriptEnabled = this.getAttribute("scriptEnabled") === "true";
         const scriptNameElement = document.createElement("span");
         const scriptDescriptionElement = document.createElement("span");
+        this.scriptNameText = scriptNameElement;
         scriptNameElement.textContent = `${scriptName} ${scriptVersion}`;
         scriptDescriptionElement.textContent = scriptDescription;
         scriptDescriptionElement.style.marginLeft = "1.5%"
         scriptNameElement.style.fontWeight = "bold";
+        if (!scriptEnabled) {
+            scriptNameElement.style.color = "red";
+        }
         const unregisterButton = document.createElement("button");
         unregisterButton.textContent = "删除";
-        unregisterButton.addEventListener("click", () => {
-            this.unregisterSelfScript();
-        });
+        unregisterButton.addEventListener("click", () => this.unregisterSelfScript());
         unregisterButton.style.marginLeft = "auto";
+        const enableStateChangeButton = document.createElement("button");
+        this.scriptEnableStateChangeButton = enableStateChangeButton;
+        enableStateChangeButton.textContent = scriptEnabled ? "禁用" : "启用";
+        enableStateChangeButton.addEventListener("click", () => this.changeEnableState());
+        enableStateChangeButton.style.marginLeft = "auto";
         container.style.margin = "0.5%";
-        container.append(scriptNameElement, scriptDescriptionElement, unregisterButton);
+        container.append(scriptNameElement, scriptDescriptionElement, enableStateChangeButton, unregisterButton);
         this.append(container);
     }
-    private async unregisterSelfScript() {
+    private unregisterSelfScript() {
         const scriptId = this.getAttribute("scriptId")!;
         chrome.userScripts.unregister({
             ids: [scriptId]
@@ -40,5 +50,46 @@ export class UserScriptItem extends HTMLElement {
             }
         })
         this.remove();
+    }
+    private async changeEnableState() {
+        const scriptId = this.getAttribute("scriptId")!;
+        const scriptEnabled = this.getAttribute("scriptEnabled") === "true";
+        if (scriptEnabled) {
+            chrome.userScripts.unregister({
+                ids: [scriptId]
+            })
+        } else {
+            const rawUserScripts = await chrome.storage.local.get(["userScripts"]);
+            if (rawUserScripts.userScripts) {
+                const targetUserScript = (rawUserScripts.userScripts as UserScriptPersist[]).find(userScript => userScript.id === scriptId);
+                if (targetUserScript) {
+                    chrome.userScripts.register([{
+                        id: targetUserScript.id,
+                        world: "MAIN",
+                        js: [{ code: targetUserScript.code }],
+                        runAt: "document_end",
+                        matches: targetUserScript.scope
+                    }])
+                }
+            }
+        }
+        chrome.storage.local.get(["userScripts"], result => {
+            const userScripts = result.userScripts;
+            if (userScripts) {
+                const newUserScripts = (userScripts as UserScriptPersist[]).map(userScript => {
+                    if (userScript.id === scriptId) {
+                        userScript.enabled = !userScript.enabled;
+                    }
+                    return userScript;
+                })
+                console.log(newUserScripts);
+                chrome.storage.local.set({ userScripts: newUserScripts });
+            }
+        })
+        this.setAttribute("scriptEnabled", (!scriptEnabled).toString());
+        if (this.scriptNameText && this.scriptEnableStateChangeButton) {
+            this.scriptNameText.style.color = scriptEnabled ? "red" : "black";
+            this.scriptEnableStateChangeButton.textContent = scriptEnabled ? "启用" : "禁用";
+        }
     }
 }

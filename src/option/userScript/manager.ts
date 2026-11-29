@@ -11,6 +11,7 @@ export async function initUserScriptManagerUi() {
                 userScriptItem.setAttribute("scriptVersion", userScript.versionName);
                 userScriptItem.setAttribute("scriptDescription", userScript.description)
                 userScriptItem.setAttribute("scriptId", userScript.id)
+                userScriptItem.setAttribute("scriptEnabled", userScript.enabled.toString())
                 document.getElementById("userScriptList")!.append(userScriptItem);
             }
         }

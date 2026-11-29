@@ -61,14 +61,15 @@ export function initComponentsAndListeners() {
                     // 查找并更新现有持久化
                     for (let i = 0; i < userScriptsPersist.length; i++) {
                         if (userScriptsPersist[i]?.id === scriptMetadata.id) {
-                            userScriptsPersist[i] = { ...scriptMetadata, code: wrappedCode }
+                            userScriptsPersist[i] = { ...scriptMetadata, code: wrappedCode, enabled: true }
                             break
                         }
                     }
                 } else {
                     userScriptsPersist.push({
                         ...scriptMetadata,
-                        code: wrappedCode
+                        code: wrappedCode,
+                        enabled: true
                     })
                 }
                 // TODO 更新脚本时会重复创建行
@@ -78,6 +79,7 @@ export function initComponentsAndListeners() {
                 userScriptItem.setAttribute("scriptVersion", scriptMetadata.versionName);
                 userScriptItem.setAttribute("scriptDescription", scriptMetadata.description)
                 userScriptItem.setAttribute("scriptId", scriptMetadata.id)
+                userScriptItem.setAttribute("scriptEnabled", "true")
                 document.getElementById("userScriptList")!.append(userScriptItem);
                 showAlert("导入成功");
             } catch (error) {

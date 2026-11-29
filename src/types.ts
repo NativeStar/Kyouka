@@ -114,4 +114,5 @@ export interface UserScriptMetadata {
 }
 export interface UserScriptPersist extends UserScriptMetadata {
     code: string
+    enabled: boolean
 }
