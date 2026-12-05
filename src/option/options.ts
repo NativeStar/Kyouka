@@ -8,8 +8,13 @@ import "@awesome.me/webawesome/dist/components/icon/icon.js"
 import "@awesome.me/webawesome/dist/components/select/select.js"
 import "@awesome.me/webawesome/dist/components/option/option.js"
 import "@awesome.me/webawesome/dist/components/tooltip/tooltip.js"
+import "@awesome.me/webawesome/dist/components/callout/callout.js"
+import "@awesome.me/webawesome/dist/components/divider/divider.js"
 
+import "./components/userScriptItem";
 import { getChromeConfig, playButtonCheckChangeAudio } from "./util";
+import { UserScriptManager } from "./userScript/manager";
+import type WaButton from "@awesome.me/webawesome/dist/components/button/button.js";
 
 async function init() {
     // 开关控件
@@ -36,5 +41,87 @@ async function init() {
             playButtonCheckChangeAudio((selectElement as HTMLSelectElement).value !== "unset");
         });
     }
+    // 用户脚本列表
+    const userScriptListElement = document.getElementById("userScriptList")! as HTMLDivElement;
+    const userScripts = await UserScriptManager.listUserScripts();
+    for (const userScript of userScripts) {
+        const userScriptItem = document.createElement("user-script-list-item");
+        userScriptItem.setAttribute("scriptName", userScript.name);
+        userScriptItem.setAttribute("scriptDescription", userScript.description)
+        userScriptItem.setAttribute("scriptId", userScript.id)
+        userScriptItem.setAttribute("scriptVersion", userScript.versionName);
+        userScriptItem.setAttribute("scriptVersionCode", userScript.versionCode.toString())
+        userScriptItem.setAttribute("scriptEnabled", userScript.enabled.toString())
+        userScriptListElement.append(userScriptItem);
+    }
+    //导入脚本按钮
+    const importScriptButton = document.getElementById("importScriptButton") as WaButton
+    importScriptButton.addEventListener("click", async () => {
+        if (!("showOpenFilePicker" in window)) {
+            alert("当前浏览器不支持showOpenFilePicker")
+            return
+        }
+        try {
+            const pickFile = await showOpenFilePicker()
+            if (pickFile.length === 0) {
+                return
+            } else if (pickFile.length > 1) {
+                alert("请仅选择一个文件")
+                return
+            }
+            const targetFile = pickFile[0];
+            if (!targetFile) return
+            importScriptButton.loading = true
+            const file = await targetFile.getFile()
+            if (!file.name.endsWith(".js")) {
+                alert("请选择一个js文件");
+                importScriptButton.loading = false
+                return
+            }
+            const fileText = await file.text()
+            const scriptMetadata = await UserScriptManager.parseRawUserScriptCode(fileText);
+            if (!scriptMetadata) {
+                importScriptButton.loading = false
+                if (confirm("所选脚本不是有效的Kyouka UserScript!\n详情请参考官网脚本教程\n是否需要打开相关教程?")) {
+                    // TODO 打开教程
+                }
+                return
+            }
+            const isScriptRegistered = await UserScriptManager.isRegistered(scriptMetadata.id);
+            if (!confirm(`确定${isScriptRegistered ? "更新" : "安装"}此脚本?\n脚本名: ${scriptMetadata.name}\n描述: ${scriptMetadata.description}\n脚本版本: ${scriptMetadata.versionName}(${scriptMetadata.versionCode})`)) {
+                importScriptButton.loading = false
+                return
+            }
+            await UserScriptManager.installUserScript(fileText, scriptMetadata, isScriptRegistered)
+            if (isScriptRegistered) {
+                // 更新 修改外显
+                const targetScriptElement = document.querySelector(`user-script-list-item[scriptid="${scriptMetadata.id}"]`);
+                console.log(targetScriptElement);
+                if (targetScriptElement) {
+                    targetScriptElement.setAttribute("scriptName", scriptMetadata.name);
+                    targetScriptElement.setAttribute("scriptDescription", scriptMetadata.description)
+                    targetScriptElement.setAttribute("scriptVersion", scriptMetadata.versionName);
+                    targetScriptElement.setAttribute("scriptVersionCode", scriptMetadata.versionCode.toString())
+                }
+            } else {
+                //添加 创建新外显
+                const userScriptItem = document.createElement("user-script-list-item");
+                userScriptItem.setAttribute("scriptName", scriptMetadata.name);
+                userScriptItem.setAttribute("scriptDescription", scriptMetadata.description)
+                userScriptItem.setAttribute("scriptId", scriptMetadata.id)
+                userScriptItem.setAttribute("scriptVersion", scriptMetadata.versionName);
+                userScriptItem.setAttribute("scriptVersionCode", scriptMetadata.versionCode.toString())
+                userScriptItem.setAttribute("scriptEnabled", "true")
+                userScriptListElement.append(userScriptItem);
+
+            }
+        } catch (e) {
+            if ((e as Error).message.includes("The user aborted a request.")) return
+            console.error(e);
+            alert("发生异常 详见控制台")
+        } finally {
+            importScriptButton.loading = false
+        }
+    })
 }
 init();

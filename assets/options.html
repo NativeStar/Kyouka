@@ -15,10 +15,11 @@
         <wa-tab panel="scripts">脚本</wa-tab>
         <wa-tab-panel name="feature" active>
             <div style="display: flex;flex-direction: column; gap: 10px;">
-                <div style="display: flex;flex-direction: row; gap: 3px;align-items: center;">
-                    <wa-icon name="circle-info" style="color: skyblue;"></wa-icon>
-                    <span style="color: skyblue;">建议在扩展设置页中关闭'收集各项错误'选项 避免误判影响使用</span>
-                </div>
+                <wa-callout variant="brand">
+                    <wa-icon name="circle-info" slot="icon"></wa-icon>
+                    <strong>建议在扩展设置页中关闭'收集各项错误'选项</strong><br>
+                    否则页面的异常可能会被浏览器误认为是扩展异常从而误报错
+                </wa-callout>
                 <wa-switch class="settingSwitch" settingKey="removeCsp" id="removeCsp">移除CSP限制</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="bypassConsoleDetect">绕过控制台检测</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="blockClipboardWrite">屏蔽剪切板写入</wa-switch>
@@ -27,10 +28,11 @@
                 <wa-switch class="settingSwitch" settingKey="printStackInLogs">页面输出日志时附带调用栈</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="enableContextMenu">启用扩展右键菜单功能</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="stringDetectBypass">尝试绕过基于字符串的Hook检测</wa-switch>
-                <div style="display: flex;flex-direction: row; gap: 3px;align-items: center;">
-                    <wa-icon name="warning" style="color: orange;"></wa-icon>
-                    <span style="color: orange;">下列功能由于不完善或对原生行为破坏严重 可能导致页面异常</span>
-                </div>
+                <wa-callout variant="warning">
+                    <wa-icon slot="icon" name="triangle-exclamation"></wa-icon>
+                    <strong>下列功能由于不完善或对原生行为破坏严重</strong><br />
+                    如果网页发生异常 请尝试关闭下方功能后刷新
+                </wa-callout>
                 <wa-switch class="settingSwitch" settingKey="blockError">屏蔽未捕获异常监听</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="blockStringCodeExecute"
                     id="blockStringCodeExecute">阻止动态执行字符串形式代码</wa-switch>
@@ -61,7 +63,15 @@
                 <wa-tooltip for="blockStringCodeExecute" placement="right">由于JS动态执行代码的方法实在太多 该功能覆盖并不完全</wa-tooltip>
             </div>
         </wa-tab-panel>
-        <wa-tab-panel name="scripts">This is the scripts tab panel.</wa-tab-panel>
+        <wa-tab-panel name="scripts">
+            <wa-button id="importScriptButton" appearance="filled-outlined" variant="brand">
+                <wa-icon name="plus"></wa-icon>
+            </wa-button>
+            <div id="userScriptList" style="margin-top: 0.5%;display: flex; flex-direction: column;">
+
+            </div>
+            <wa-tooltip for="importScriptButton" placement="right">导入用户脚本</wa-tooltip>
+        </wa-tab-panel>
     </wa-tab-group>
 </body>
 <script src="options.js"></script>

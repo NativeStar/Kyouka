@@ -1,24 +1,23 @@
 const extensionId = chrome.runtime.id
-const wrapFunction = () => {
-    return (() => {
+const wrapTemplate = `(() => {
         const Kyouka = {
             waitInitLooper: -1,
             getHooker: () => new Promise((resolve) => {
-                const listener = (event: Event) => {
-                    if ((event as CustomEvent).detail.type === "getHooker") {
+                const listener = (event) => {
+                    if ((event).detail.type === "getHooker") {
                         document.removeEventListener("$extensionId$-response", listener)
-                        resolve((event as CustomEvent).detail.result);
+                        resolve((event).detail.result);
                     }
                 }
                 document.addEventListener("$extensionId$-response", listener)
                 document.dispatchEvent(new CustomEvent("$extensionId$-userScriptEvent", { detail: { type: "getHooker" }, bubbles: false, cancelable: true, composed: false }));
             }),
-            callTool: (toolName: string) => {
+            callTool: (toolName) => {
                 document.dispatchEvent(new CustomEvent("$extensionId$-userScriptEvent", { detail: { type: "callTool", tool: toolName }, bubbles: false, cancelable: true, composed: false }));
             },
-            waitRemoteInit: () => new Promise<void>((resolve) => {
-                const listener = (event: Event) => {
-                    if ((event as CustomEvent).detail.type === "waitRemoteInit") {
+            waitRemoteInit: () => new Promise((resolve) => {
+                const listener = (event) => {
+                    if ((event).detail.type === "waitRemoteInit") {
                         if (Kyouka.waitInitLooper !== -1) {
                             clearInterval(Kyouka.waitInitLooper);
                             Kyouka.waitInitLooper = -1;
@@ -34,10 +33,9 @@ const wrapFunction = () => {
             }),
         }
         "$@REPLACE@$"
-    })();
-}
+    })()`
 export function wrapperUserScript(rawScript: string) {
     // 修复元数据的export
     rawScript = rawScript.replace("export const KyoukaScriptMetadata", "const KyoukaScriptMetadata");
-    return `(${wrapFunction.toString()})()`.replaceAll("$extensionId$", extensionId).replace('"$@REPLACE@$"', rawScript);
+    return wrapTemplate.replaceAll("$extensionId$", extensionId).replace('"$@REPLACE@$"', rawScript);
 }
