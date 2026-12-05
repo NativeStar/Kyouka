@@ -7,6 +7,7 @@ import "@awesome.me/webawesome/dist/components/tab-panel/tab-panel.js"
 import "@awesome.me/webawesome/dist/components/icon/icon.js"
 import "@awesome.me/webawesome/dist/components/select/select.js"
 import "@awesome.me/webawesome/dist/components/option/option.js"
+import "@awesome.me/webawesome/dist/components/tooltip/tooltip.js"
 
 import { getChromeConfig, playButtonCheckChangeAudio } from "./util";
 

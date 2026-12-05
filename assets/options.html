@@ -13,18 +13,17 @@
     <wa-tab-group placement="start">
         <wa-tab panel="feature">功能</wa-tab>
         <wa-tab panel="scripts">脚本</wa-tab>
-
         <wa-tab-panel name="feature" active>
             <div style="display: flex;flex-direction: column; gap: 10px;">
                 <div style="display: flex;flex-direction: row; gap: 3px;align-items: center;">
                     <wa-icon name="circle-info" style="color: skyblue;"></wa-icon>
                     <span style="color: skyblue;">建议在扩展设置页中关闭'收集各项错误'选项 避免误判影响使用</span>
                 </div>
-                <wa-switch class="settingSwitch" settingKey="removeCsp">移除CSP限制</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="removeCsp" id="removeCsp">移除CSP限制</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="bypassConsoleDetect">绕过控制台检测</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="blockClipboardWrite">屏蔽剪切板写入</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="disableFont">屏蔽页面加载自定义字体</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="blockConsole">阻止控制台输出(可能绕过部分控制台检测)</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="blockConsole" id="blockConsole">阻止控制台输出</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="printStackInLogs">页面输出日志时附带调用栈</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="enableContextMenu">启用扩展右键菜单功能</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="stringDetectBypass">尝试绕过基于字符串的Hook检测</wa-switch>
@@ -33,12 +32,14 @@
                     <span style="color: orange;">下列功能由于不完善或对原生行为破坏严重 可能导致页面异常</span>
                 </div>
                 <wa-switch class="settingSwitch" settingKey="blockError">屏蔽未捕获异常监听</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="blockStringCodeExecute">阻止动态执行字符串形式代码(覆盖不完全)</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="blockStringCodeExecute"
+                    id="blockStringCodeExecute">阻止动态执行字符串形式代码</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="allowContextMenu">阻止拦截右键菜单</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="disableCacheApi">屏蔽缓存API</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="disableCacheApi" id="disableCacheApi">屏蔽缓存API</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="blockServiceWorker">屏蔽注册ServiceWorker</wa-switch>
                 <wa-switch class="settingSwitch" settingKey="blockStorageOperation">屏蔽Storage修改操作</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="injectWorker">实验性Worker注入(可能需配合'移除CSP限制'才能生效)</wa-switch>
+                <wa-switch class="settingSwitch" id="experimentalWorkerInject"
+                    settingKey="injectWorker">实验性Worker注入</wa-switch>
                 <wa-select class="settingSelect" label="模拟语言及时区" settingKey="changeLanguageLocation">
                     <wa-option value="unset" selected>关闭</wa-option>
                     <wa-option value="en-US">美国</wa-option>
@@ -50,6 +51,14 @@
                     <wa-option value="fr-FR">法国</wa-option>
                     <wa-option value="en-IN">印度</wa-option>
                 </wa-select>
+            </div>
+            <!-- tooltip -->
+            <div>
+                <wa-tooltip for="removeCsp" placement="right">该功能极其影响安全性 请仅在需要时启用</wa-tooltip>
+                <wa-tooltip for="experimentalWorkerInject" placement="right">部分网站上需配合'移除CSP限制'才能生效</wa-tooltip>
+                <wa-tooltip for="blockConsole" placement="right">可能有助于绕过部分控制台检测</wa-tooltip>
+                <wa-tooltip for="disableCacheApi" placement="right">可能导致使用了缓存功能的网站出现异常</wa-tooltip>
+                <wa-tooltip for="blockStringCodeExecute" placement="right">由于JS动态执行代码的方法实在太多 该功能覆盖并不完全</wa-tooltip>
             </div>
         </wa-tab-panel>
         <wa-tab-panel name="scripts">This is the scripts tab panel.</wa-tab-panel>
