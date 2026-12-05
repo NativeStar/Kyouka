@@ -1,0 +1,1 @@
+declare module '@awesome.me/webawesome/dist/styles/themes/default.css' {}

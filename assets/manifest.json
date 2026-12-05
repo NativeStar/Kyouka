@@ -27,7 +27,7 @@
   "homepage_url": "https://github.com/NativeStar/Kyouka",
   "options_ui": {
     "page": "options.html",
-    "open_in_tab": false
+    "open_in_tab": true
   },
   "web_accessible_resources": [
     {
@@ -67,7 +67,7 @@
       ],
       "type": "module",
       "run_at": "document_start",
-      "world":"ISOLATED"
+      "world": "ISOLATED"
     }
   ],
   "commands": {

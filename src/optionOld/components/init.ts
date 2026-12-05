@@ -3,7 +3,7 @@ import type { UserScriptPersist } from "../../types";
 import { OptionSelect } from "./optionSelect";
 import { parseRawUserScript } from "../userScript/parser"
 import { wrapperUserScript } from "../userScript/wrapper";
-import { showAlert } from "../util";
+import { showAlert } from "../../option/util";
 import { UserScriptItem } from "./userScriptItem";
 export function initComponentsAndListeners() {
     customElements.define("option-checkbox", OptionCheckBox);

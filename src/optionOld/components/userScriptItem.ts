@@ -1,5 +1,5 @@
 import type { UserScriptPersist } from "../../types";
-
+// TODO 网站缓存清理功能
 export class UserScriptItem extends HTMLElement {
     private scriptNameText: HTMLSpanElement | null = null;
     private scriptEnableStateChangeButton: HTMLButtonElement | null = null;
@@ -37,9 +37,9 @@ export class UserScriptItem extends HTMLElement {
         container.append(scriptNameElement, scriptDescriptionElement, enableStateChangeButton, unregisterButton);
         this.append(container);
     }
-    private unregisterSelfScript() {
+    private async unregisterSelfScript() {
         const scriptId = this.getAttribute("scriptId")!;
-        chrome.userScripts.unregister({
+        await chrome.userScripts.unregister({
             ids: [scriptId]
         })
         chrome.storage.local.get(["userScripts"], result => {
@@ -55,7 +55,7 @@ export class UserScriptItem extends HTMLElement {
         const scriptId = this.getAttribute("scriptId")!;
         const scriptEnabled = this.getAttribute("scriptEnabled") === "true";
         if (scriptEnabled) {
-            chrome.userScripts.unregister({
+            await chrome.userScripts.unregister({
                 ids: [scriptId]
             })
         } else {
@@ -63,7 +63,7 @@ export class UserScriptItem extends HTMLElement {
             if (rawUserScripts.userScripts) {
                 const targetUserScript = (rawUserScripts.userScripts as UserScriptPersist[]).find(userScript => userScript.id === scriptId);
                 if (targetUserScript) {
-                    chrome.userScripts.register([{
+                    await chrome.userScripts.register([{
                         id: targetUserScript.id,
                         world: "MAIN",
                         js: [{ code: targetUserScript.code }],

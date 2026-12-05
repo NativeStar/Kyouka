@@ -4,75 +4,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="options.css">
+    <link rel="stylesheet" href="options_ext.css">
     <title>Kyouka Settings</title>
 </head>
 
 <body>
-    <dialog id="dialogElement">
-        <div style="display: flex;flex-direction: column;">
-            <span id="dialogText"></span>
-            <button id="dialogCloseButton">确定</button>
-        </div>
-    </dialog>
-    <div style="display: flex; flex-direction: row;">
-        <button id="optionModeButtonSettings">设置</button>
-        <button style="margin-left: 1.5%;" id="optionModeButtonScript">脚本</button>
-        <button id="loadUserScript" hidden style="margin-left: 1.5%;">加载用户脚本</button>
-    </div>
-    <div style="display: flex;flex-direction: column;" id="settingsList">
-        <span>建议在扩展设置页中关闭'收集各项错误'选项 避免误判影响使用</span>
-        <option-checkbox settingKey="removeCsp" description="移除CSP限制"></option-checkbox>
-        <option-checkbox settingKey="bypassConsoleDetect" description="绕过控制台检测"></option-checkbox>
-        <option-checkbox settingKey="blockClipboardWrite" description="屏蔽剪切板写入"></option-checkbox>
-        <option-checkbox settingKey="disableFont" description="屏蔽页面加载自定义字体"></option-checkbox>
-        <option-checkbox settingKey="blockConsole" description="阻止控制台输出(可能绕过部分控制台检测)"></option-checkbox>
-        <option-checkbox settingKey="printStackInLogs" description="页面输出日志时附带调用栈"></option-checkbox>
-        <option-checkbox settingKey="enableContextMenu" description="启用扩展右键菜单功能"></option-checkbox>
-        <option-checkbox settingKey="stringDetectBypass" description="尝试绕过基于字符串的Hook检测"></option-checkbox>
-        <span>下列功能由于不完善或对原生行为破坏严重 可能导致页面异常</span>
-        <option-checkbox settingKey="blockError" description="屏蔽未捕获异常监听"></option-checkbox>
-        <option-checkbox settingKey="blockStringCodeExecute" description="阻止动态执行字符串形式代码(覆盖不完全)"></option-checkbox>
-        <option-checkbox settingKey="allowContextMenu" description="阻止拦截右键菜单"></option-checkbox>
-        <option-checkbox settingKey="disableCacheApi" description="屏蔽缓存API"></option-checkbox>
-        <option-checkbox settingKey="blockServiceWorker" description="屏蔽注册ServiceWorker"></option-checkbox>
-        <option-checkbox settingKey="blockStorageOperation" description="屏蔽Storage修改操作"></option-checkbox>
-        <option-checkbox settingKey="injectWorker" description="实验性Worker注入(可能需配合'移除CSP限制'才能生效)"></option-checkbox>
-        <option-select settingKey="changeLanguageLocation" description="模拟语言及时区"
-            optionsList='["en-US:美国","ja:日本","ko-KR:韩国","ru-RU:俄罗斯","en-GB:英国","en-SG:新加坡","fr-FR:法国","en-IN:印度"]'></option-select>
-    </div>
-    <div style="display: none;flex-direction: column;" id="userScriptList">
+    <wa-tab-group placement="start">
+        <wa-tab panel="feature">功能</wa-tab>
+        <wa-tab panel="scripts">脚本</wa-tab>
 
-    </div>
-    <a href="https://github.com/NativeStar/Kyouka" target="_blank">项目仓库</a>
+        <wa-tab-panel name="feature" active>
+            <div style="display: flex;flex-direction: column; gap: 10px;">
+                <div style="display: flex;flex-direction: row; gap: 3px;align-items: center;">
+                    <wa-icon name="circle-info" style="color: skyblue;"></wa-icon>
+                    <span style="color: skyblue;">建议在扩展设置页中关闭'收集各项错误'选项 避免误判影响使用</span>
+                </div>
+                <wa-switch class="settingSwitch" settingKey="removeCsp">移除CSP限制</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="bypassConsoleDetect">绕过控制台检测</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="blockClipboardWrite">屏蔽剪切板写入</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="disableFont">屏蔽页面加载自定义字体</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="blockConsole">阻止控制台输出(可能绕过部分控制台检测)</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="printStackInLogs">页面输出日志时附带调用栈</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="enableContextMenu">启用扩展右键菜单功能</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="stringDetectBypass">尝试绕过基于字符串的Hook检测</wa-switch>
+                <div style="display: flex;flex-direction: row; gap: 3px;align-items: center;">
+                    <wa-icon name="warning" style="color: orange;"></wa-icon>
+                    <span style="color: orange;">下列功能由于不完善或对原生行为破坏严重 可能导致页面异常</span>
+                </div>
+                <wa-switch class="settingSwitch" settingKey="blockError">屏蔽未捕获异常监听</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="blockStringCodeExecute">阻止动态执行字符串形式代码(覆盖不完全)</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="allowContextMenu">阻止拦截右键菜单</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="disableCacheApi">屏蔽缓存API</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="blockServiceWorker">屏蔽注册ServiceWorker</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="blockStorageOperation">屏蔽Storage修改操作</wa-switch>
+                <wa-switch class="settingSwitch" settingKey="injectWorker">实验性Worker注入(可能需配合'移除CSP限制'才能生效)</wa-switch>
+                <wa-select class="settingSelect" label="模拟语言及时区" settingKey="changeLanguageLocation">
+                    <wa-option value="unset" selected>关闭</wa-option>
+                    <wa-option value="en-US">美国</wa-option>
+                    <wa-option value="ja">日本</wa-option>
+                    <wa-option value="ko-KR">韩国</wa-option>
+                    <wa-option value="ru-RU">俄罗斯</wa-option>
+                    <wa-option value="en-GB">英国</wa-option>
+                    <wa-option value="en-SG">新加坡</wa-option>
+                    <wa-option value="fr-FR">法国</wa-option>
+                    <wa-option value="en-IN">印度</wa-option>
+                </wa-select>
+            </div>
+        </wa-tab-panel>
+        <wa-tab-panel name="scripts">This is the scripts tab panel.</wa-tab-panel>
+    </wa-tab-group>
 </body>
 <script src="options.js"></script>
-<style>
-    option-checkbox option-select {
-        display: flex;
-        flex-direction: row;
-    }
-
-    html,
-    body {
-        overscroll-behavior: none;
-        touch-action: manipulation;
-    }
-
-    * {
-        user-select: none;
-        -webkit-user-drag: none;
-    }
-
-    a {
-        cursor: pointer;
-        color: blue;
-        text-decoration: none;
-    }
-
-    a:hover {
-        text-decoration: underline;
-        color: pink;
-    }
-</style>
 
 </html>

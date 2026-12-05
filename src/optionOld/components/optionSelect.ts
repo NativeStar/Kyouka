@@ -1,4 +1,4 @@
-import { getChromeConfig, playButtonCheckChangeAudio } from "../util"
+import { getChromeConfig, playButtonCheckChangeAudio } from "../../option/util"
 export class OptionSelect extends HTMLElement {
     constructor() {
         super();
