@@ -13,6 +13,7 @@
     <wa-tab-group placement="start">
         <wa-tab panel="feature">功能</wa-tab>
         <wa-tab panel="scripts">脚本</wa-tab>
+        <wa-tab panel="about">关于</wa-tab>
         <wa-tab-panel name="feature" active>
             <div style="display: flex;flex-direction: column; gap: 10px;">
                 <wa-callout variant="brand">
@@ -74,8 +75,31 @@
                 导入
             </wa-button>
             <div id="userScriptList" style="margin-top: 0.5%;display: flex; flex-direction: column;">
-
             </div>
+        </wa-tab-panel>
+        <wa-tab-panel name="about">
+            <wa-callout variant="brand">
+                <wa-icon name="circle-info" slot="icon"></wa-icon>
+                <strong>本扩展仅用于开发测试</strong><br />
+                请勿用于非法用途
+            </wa-callout>
+            <div style="display: flex;flex-direction: column; align-items: center;">
+                <b style="font-size: xx-large;">Kyouka</b>
+                <span style="font-size: larger;color: gray;" id="versionElement"></span>
+                <span style="font-size: larger;">Web开发者实用小工具合集</span>
+                <span style="font-size: medium;color: whitesmoke;">想念是会呼吸的痛</span>
+                <wa-button pill id="checkUpdateButton">
+                    <wa-icon name="refresh"></wa-icon>
+                    检查更新
+                </wa-button>
+                <wa-button style="margin-top: 1%;" pill href="https://github.com/NativeStar/Kyouka" target="_blank" appearance="outlined" variant="brand">
+                    <wa-icon name="home"></wa-icon>
+                    项目仓库
+                </wa-button>
+            </div>
+            <wa-tooltip for="checkUpdateButton" placement="top">
+                如果检测到新版本 会自动打开Github Release页
+            </wa-tooltip>
         </wa-tab-panel>
     </wa-tab-group>
 </body>

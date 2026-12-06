@@ -12,6 +12,7 @@ import "@awesome.me/webawesome/dist/components/callout/callout.js"
 import "@awesome.me/webawesome/dist/components/divider/divider.js"
 
 import "./components/userScriptItem";
+import { VERSION_CODE } from "../types";
 import { getChromeConfig, playButtonCheckChangeAudio } from "./util";
 import { UserScriptManager } from "./userScript/manager";
 import type WaButton from "@awesome.me/webawesome/dist/components/button/button.js";
@@ -146,5 +147,25 @@ async function init() {
             document.getElementById("importScriptButton")!.hidden = true
         }
     });
+    // 版本号文本
+    document.getElementById("versionElement")!.textContent = chrome.runtime.getManifest().version
+    // 检查更新按钮
+    const checkUpdateButton = document.getElementById("checkUpdateButton") as WaButton
+    checkUpdateButton.addEventListener("click", async () => {
+        checkUpdateButton.loading = true
+        try {
+            const rawResp = await fetch("https://raw.githubusercontent.com/NativeStar/Kyouka/master/update.json", { cache: "no-store" })
+            const updateJson = await rawResp.json()
+            if (updateJson.versionCode > VERSION_CODE) {
+                open("https://github.com/NativeStar/Kyouka/releases")
+            } else {
+                alert("当前已经是最新版本")
+            }
+        } catch (error) {
+            alert("检查更新失败 请检查网络\n确保浏览器能够连接到Github")
+        } finally {
+            checkUpdateButton.loading = false
+        }
+    })
 }
 init();

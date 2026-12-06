@@ -1,5 +1,5 @@
 import { type HookType } from "js-hooker";
-
+export const VERSION_CODE = 2;
 export const DefaultExtensionConfig = {
     removeCsp: false,
     bypassConsoleDetect: false,
