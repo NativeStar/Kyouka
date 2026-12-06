@@ -51,7 +51,8 @@ esbuild.buildSync({
     outfile: "./dist/options.js",
     // 不然提供给UserScript的接口会被混淆掉 然后全炸了
     // 鬼知道为啥keepNames没用
-    minifyWhitespace: true,
+    // 没事了现在给包装代码改成string了 不怕混淆了
+    minify: true,
     charset: "utf8",
     platform: "browser"
 });

@@ -76,7 +76,6 @@ async function init() {
         addEventListener("message", messageProcessor);
         postMessage({ type: "kyouka-worker-hook-init" })
     }
-    console.log("worker preload init!", currentWorkerType);
 }
 async function replaceEsModuleImport(url: string, baseUrl: string): Promise<string | null> {
     try {

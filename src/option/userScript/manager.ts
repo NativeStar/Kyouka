@@ -1,7 +1,6 @@
 import type { UserScriptMetadata, UserScriptPersist } from "../../types"
 import { parseRawUserScript } from "./parser"
 import { wrapperUserScript } from "./wrapper";
-// TODO 网站缓存清理功能
 export class UserScriptManager {
     static async isChromeUserScriptEnabled() {
         try {
@@ -34,7 +33,7 @@ export class UserScriptManager {
     static async listUserScripts(): Promise<UserScriptPersist[]> {
         try {
             const localStorageScriptList = await UserScriptManager.listStorageScripts();
-            // 使用的chrome的脚本启用状态覆盖持久化写入的脚本状态 避免又出现矛盾
+            // 使用chrome的脚本启用状态覆盖持久化写入的脚本状态 避免又出现矛盾
             const activatedScripts = await UserScriptManager.listActivatedUserScripts();
             return localStorageScriptList.map(script => {
                 const scriptInfo: UserScriptPersist = {
