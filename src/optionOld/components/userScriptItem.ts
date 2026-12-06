@@ -1,5 +1,4 @@
 import type { UserScriptPersist } from "../../types";
-// TODO 网站缓存清理功能
 export class UserScriptItem extends HTMLElement {
     private scriptNameText: HTMLSpanElement | null = null;
     private scriptEnableStateChangeButton: HTMLButtonElement | null = null;

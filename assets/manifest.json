@@ -11,7 +11,8 @@
     "declarativeNetRequestWithHostAccess",
     "webNavigation",
     "contextMenus",
-    "userScripts"
+    "userScripts",
+    "unlimitedStorage"
   ],
   "host_permissions": [
     "<all_urls>"

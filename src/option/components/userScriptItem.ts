@@ -67,6 +67,7 @@ export class UserScriptListItem extends HTMLElement {
             if (!confirm(`确定删除"${this.scriptName}" ?`)) {
                 return;
             }
+            deleteButton.loading = true;
             await UserScriptManager.deleteUserScript(this.scriptId);
             this.remove();
         });

@@ -91,7 +91,7 @@ async function init() {
                 }
                 return
             }
-            const isScriptRegistered = await UserScriptManager.isRegistered(scriptMetadata.id);
+            const isScriptRegistered = await UserScriptManager.isInstalled(scriptMetadata.id);
             if (!confirm(`确定${isScriptRegistered ? "更新" : "安装"}此脚本?\n脚本名: ${scriptMetadata.name}\n描述: ${scriptMetadata.description}\n脚本版本: ${scriptMetadata.versionName}(${scriptMetadata.versionCode})`)) {
                 importScriptButton.loading = false
                 return

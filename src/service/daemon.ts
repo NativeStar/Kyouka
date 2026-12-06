@@ -3,6 +3,7 @@ import { messageHandle, rightClickMenuHandle } from "./handle.js";
 import { sendDaemonEvent } from "./util.js";
 let config: ExtensionConfig | {} = {};
 // 消息事件
+// TODO 虚拟定位?
 chrome.runtime.onMessage.addListener(messageHandle);
 if (!chrome.contextMenus.onClicked.hasListener(rightClickMenuHandle)) {
     chrome.contextMenus.onClicked.addListener(rightClickMenuHandle);
@@ -227,17 +228,24 @@ async function updateAcceptLanguageRule(value: string | "unset") {
                     "media",
                     "websocket",
                     "other",
-                ],
-            },
-        }],
+                ]
+            }
+        }]
     });
 }
 async function ensureUserScripts() {
     try {
         const currentScripts = await chrome.userScripts.getScripts()
-        const { userScripts = [] } = await chrome.storage.local.get("userScripts") as { userScripts: UserScriptPersist[] }
+        const storageKeys = await chrome.storage.local.getKeys();
+        const installedScriptsKey = storageKeys.filter(key => key.startsWith("userScript:"))
+        const installedScriptsData = [];
+        for (const key of installedScriptsKey) {
+            const scriptData = await chrome.storage.local.get(key) as { [key: string]: UserScriptPersist }
+            const newScript = scriptData[key]
+            newScript && installedScriptsData.push(newScript)
+        }
         const registeredScripts = currentScripts.map(script => script.id)
-        for (const script of userScripts) {
+        for (const script of installedScriptsData) {
             if (!registeredScripts.includes(script.id) && script.enabled) {
                 await chrome.userScripts.register([{
                     id: script.id,
@@ -248,6 +256,19 @@ async function ensureUserScripts() {
                 }])
             }
         }
+        // const { userScripts = [] } = await chrome.storage.local.get("userScripts") as { userScripts: UserScriptPersist[] }
+        // const registeredScripts = currentScripts.map(script => script.id)
+        // for (const script of userScripts) {
+        //     if (!registeredScripts.includes(script.id) && script.enabled) {
+        //         await chrome.userScripts.register([{
+        //             id: script.id,
+        //             world: "MAIN",
+        //             js: [{ code: script.code }],
+        //             matches: script.scope,
+        //             runAt: "document_end",
+        //         }])
+        //     }
+        // }
     } catch (error) {
         console.error(error);
     }
