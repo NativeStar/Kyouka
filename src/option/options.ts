@@ -157,7 +157,7 @@ async function init() {
             const rawResp = await fetch("https://raw.githubusercontent.com/NativeStar/Kyouka/master/update.json", { cache: "no-store" })
             const updateJson = await rawResp.json()
             if (updateJson.versionCode > VERSION_CODE) {
-                open("https://github.com/NativeStar/Kyouka/releases")
+                open("https://github.com/NativeStar/Kyouka/releases","_blank")
             } else {
                 alert("当前已经是最新版本")
             }

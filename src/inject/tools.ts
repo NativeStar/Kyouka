@@ -1191,5 +1191,15 @@ CPU核数:${navigator.hardwareConcurrency} 内存:${navigator.deviceMemory ? `${
         }
         document.head.innerHTML = document.head.innerHTML.replaceAll(srcText, targetText)
         showToast("已执行替换")
+    },
+    "clearCache": () => {
+        if (!confirm("确认清理该页面的缓存?")) return
+        showToast("正在清除缓存...")
+        caches.keys().then(async (cacheNames) => {
+            for (const cacheName of cacheNames) {
+                await caches.delete(cacheName)
+            }
+            showToast("已清除缓存")
+        })
     }
 }

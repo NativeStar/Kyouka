@@ -256,19 +256,6 @@ async function ensureUserScripts() {
                 }])
             }
         }
-        // const { userScripts = [] } = await chrome.storage.local.get("userScripts") as { userScripts: UserScriptPersist[] }
-        // const registeredScripts = currentScripts.map(script => script.id)
-        // for (const script of userScripts) {
-        //     if (!registeredScripts.includes(script.id) && script.enabled) {
-        //         await chrome.userScripts.register([{
-        //             id: script.id,
-        //             world: "MAIN",
-        //             js: [{ code: script.code }],
-        //             matches: script.scope,
-        //             runAt: "document_end",
-        //         }])
-        //     }
-        // }
     } catch (error) {
         console.error(error);
     }
