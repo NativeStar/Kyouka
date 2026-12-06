@@ -95,7 +95,7 @@ export class UserScriptListItem extends HTMLElement {
                     this.scriptNameElement.textContent = this.scriptName;
                 }
                 break;
-            case "scriptnescription":
+            case "scriptdescription":
                 this.scriptDescription = newValue!;
                 if (this.scriptDescriptionElement) {
                     this.scriptDescriptionElement.textContent = this.scriptDescription;

@@ -61,6 +61,10 @@ async function init() {
             alert("当前浏览器不支持showOpenFilePicker")
             return
         }
+        if (!await UserScriptManager.isChromeUserScriptEnabled()) {
+            alert('请先在Chrome中启用"允许用户脚本"功能');
+            return
+        }
         try {
             const pickFile = await showOpenFilePicker()
             if (pickFile.length === 0) {
@@ -96,7 +100,6 @@ async function init() {
             if (isScriptRegistered) {
                 // 更新 修改外显
                 const targetScriptElement = document.querySelector(`user-script-list-item[scriptid="${scriptMetadata.id}"]`);
-                console.log(targetScriptElement);
                 if (targetScriptElement) {
                     targetScriptElement.setAttribute("scriptName", scriptMetadata.name);
                     targetScriptElement.setAttribute("scriptDescription", scriptMetadata.description)
@@ -122,6 +125,14 @@ async function init() {
         } finally {
             importScriptButton.loading = false
         }
-    })
+    });
+    // 检查用户脚本是否允许
+    UserScriptManager.isChromeUserScriptEnabled().then(async (isEnabled) => {
+        if (!isEnabled) {
+            document.getElementById("userScriptList")!.style.display = "none";
+            document.getElementById("enableChromeUserScriptTip")!.hidden = false
+            document.getElementById("importScriptButton")!.hidden = true
+        }
+    });
 }
 init();

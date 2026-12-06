@@ -64,6 +64,11 @@
             </div>
         </wa-tab-panel>
         <wa-tab-panel name="scripts">
+            <wa-callout variant="danger" id="enableChromeUserScriptTip" hidden>
+                <wa-icon slot="icon" name="circle-exclamation"></wa-icon>
+                <strong>请在Chrome中启用"允许用户脚本"功能</strong><br />
+                否则脚本将无法运行 修改设置后请刷新设置页面
+            </wa-callout>
             <wa-button id="importScriptButton" appearance="filled-outlined" variant="brand">
                 <wa-icon name="plus"></wa-icon>
             </wa-button>

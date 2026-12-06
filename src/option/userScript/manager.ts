@@ -4,6 +4,14 @@ import { wrapperUserScript } from "./wrapper";
 // TODO 重做UserScript持久化
 // TODO 尝试移除存储限制?
 export class UserScriptManager {
+    static async isChromeUserScriptEnabled() {
+        try {
+            await chrome.userScripts.getScripts();
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
     static async listUserScripts(): Promise<UserScriptPersist[]> {
         try {
             const rawScriptList = await chrome.storage.local.get(["userScripts"]);
