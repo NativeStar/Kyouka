@@ -78,7 +78,7 @@ async function init() {
             importScriptButton.loading = true
             const file = await targetFile.getFile()
             if (!file.name.endsWith(".js")) {
-                alert("请选择一个js文件");
+                alert("请选择一个js文件\nts mjs等格式也是不支持的");
                 importScriptButton.loading = false
                 return
             }
@@ -86,8 +86,8 @@ async function init() {
             const scriptMetadata = await UserScriptManager.parseRawUserScriptCode(fileText);
             if (!scriptMetadata) {
                 importScriptButton.loading = false
-                if (confirm("所选脚本不是有效的Kyouka UserScript!\n详情请参考官网脚本教程\n是否需要打开相关教程?")) {
-                    // TODO 打开教程
+                if (confirm("所选脚本不是有效的Kyouka UserScript\n详情请参考官网脚本教程\n是否需要打开相关教程?")) {
+                    open("https://github.com/NativeStar/Kyouka/blob/master/userScriptDoc.md", "_blank")
                 }
                 return
             }
