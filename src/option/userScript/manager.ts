@@ -48,6 +48,10 @@ export class UserScriptManager {
             return [];
         }
     }
+    static async getInstalledScriptData(scriptId: string): Promise<UserScriptPersist | null> {
+        const allScriptsList = await UserScriptManager.listStorageScripts();
+        return allScriptsList.find(script => script.id === scriptId) || null;
+    }
     static async listActivatedUserScripts(): Promise<string[]> {
         try {
             const activatedScripts = await chrome.userScripts.getScripts()

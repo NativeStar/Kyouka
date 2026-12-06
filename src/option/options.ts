@@ -91,13 +91,25 @@ async function init() {
                 }
                 return
             }
-            const isScriptRegistered = await UserScriptManager.isInstalled(scriptMetadata.id);
-            if (!confirm(`确定${isScriptRegistered ? "更新" : "安装"}此脚本?\n脚本名: ${scriptMetadata.name}\n描述: ${scriptMetadata.description}\n脚本版本: ${scriptMetadata.versionName}(${scriptMetadata.versionCode})`)) {
+            const isScriptInstalled = await UserScriptManager.isInstalled(scriptMetadata.id);
+            if (!confirm(`确定${isScriptInstalled ? "更新" : "安装"}此脚本?\n脚本名: ${scriptMetadata.name}\n描述: ${scriptMetadata.description}\n脚本版本: ${scriptMetadata.versionName}(${scriptMetadata.versionCode})`)) {
                 importScriptButton.loading = false
                 return
             }
-            await UserScriptManager.installUserScript(fileText, scriptMetadata, isScriptRegistered)
-            if (isScriptRegistered) {
+            if (isScriptInstalled) {
+                const oldScriptData = await UserScriptManager.getInstalledScriptData(scriptMetadata.id)
+                if (oldScriptData) {
+                    if (oldScriptData.versionCode > scriptMetadata.versionCode) {
+                        //降级警告
+                        if (!confirm("警告:所选脚本版本号低于当前已安装的版本\n降级可能导致脚本功能出现异常\n确定继续?")) {
+                            importScriptButton.loading = false
+                            return
+                        }
+                    }
+                }
+            }
+            await UserScriptManager.installUserScript(fileText, scriptMetadata, isScriptInstalled)
+            if (isScriptInstalled) {
                 // 更新 修改外显
                 const targetScriptElement = document.querySelector(`user-script-list-item[scriptid="${scriptMetadata.id}"]`);
                 if (targetScriptElement) {
