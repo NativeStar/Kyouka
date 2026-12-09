@@ -15,7 +15,17 @@ export const DefaultExtensionConfig = {
     blockServiceWorker: false,
     blockStorageOperation: false,
     changeLanguageLocation: "unset",
-    injectWorker: false
+    injectWorker: false,
+    mockLocation: false,
+    mockLocationConfig: {
+        latitude: 0,
+        longitude: 0,
+        altitude: null,
+        accuracy: 100,
+        altitudeAccuracy: null,
+        heading: null,
+        speed: null
+    }
 };
 export type ExtensionConfig = typeof DefaultExtensionConfig;
 export type IpcObject = {

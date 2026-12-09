@@ -15,54 +15,86 @@
         <wa-tab panel="scripts">脚本</wa-tab>
         <wa-tab panel="about">关于</wa-tab>
         <wa-tab-panel name="feature" active>
-            <div style="display: flex;flex-direction: column; gap: 10px;">
-                <wa-callout variant="brand">
-                    <wa-icon name="circle-info" slot="icon"></wa-icon>
-                    <strong>建议在扩展设置页中关闭'收集各项错误'选项</strong><br>
-                    否则页面的异常可能会被浏览器误认为是扩展异常从而误报错
-                </wa-callout>
-                <wa-switch class="settingSwitch" settingKey="removeCsp" id="removeCsp">移除CSP限制</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="bypassConsoleDetect">绕过控制台检测</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="blockClipboardWrite">屏蔽剪切板写入</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="disableFont">屏蔽页面加载自定义字体</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="blockConsole" id="blockConsole">阻止控制台输出</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="printStackInLogs">页面输出日志时附带调用栈</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="enableContextMenu">启用扩展右键菜单功能</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="stringDetectBypass">尝试绕过基于字符串的Hook检测</wa-switch>
-                <wa-callout variant="warning">
-                    <wa-icon slot="icon" name="triangle-exclamation"></wa-icon>
-                    <strong>下列功能由于不完善或对原生行为破坏严重</strong><br />
-                    如果网页发生异常 请尝试关闭下方功能后刷新
-                </wa-callout>
-                <wa-switch class="settingSwitch" settingKey="blockError">屏蔽未捕获异常监听</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="blockStringCodeExecute"
-                    id="blockStringCodeExecute">阻止动态执行字符串形式代码</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="allowContextMenu">阻止拦截右键菜单</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="disableCacheApi" id="disableCacheApi">屏蔽缓存API</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="blockServiceWorker">屏蔽注册ServiceWorker</wa-switch>
-                <wa-switch class="settingSwitch" settingKey="blockStorageOperation">屏蔽Storage修改操作</wa-switch>
-                <wa-switch class="settingSwitch" id="experimentalWorkerInject"
-                    settingKey="injectWorker">实验性Worker注入</wa-switch>
-                <wa-select class="settingSelect" label="模拟语言及时区" settingKey="changeLanguageLocation">
-                    <wa-option value="unset" selected>关闭</wa-option>
-                    <wa-option value="en-US">美国</wa-option>
-                    <wa-option value="ja">日本</wa-option>
-                    <wa-option value="ko-KR">韩国</wa-option>
-                    <wa-option value="ru-RU">俄罗斯</wa-option>
-                    <wa-option value="en-GB">英国</wa-option>
-                    <wa-option value="en-SG">新加坡</wa-option>
-                    <wa-option value="fr-FR">法国</wa-option>
-                    <wa-option value="en-IN">印度</wa-option>
-                </wa-select>
-            </div>
-            <!-- tooltip -->
-            <div>
-                <wa-tooltip for="removeCsp" placement="right">该功能极其影响安全性 请仅在需要时启用</wa-tooltip>
-                <wa-tooltip for="experimentalWorkerInject" placement="right">部分网站上需配合'移除CSP限制'才能生效</wa-tooltip>
-                <wa-tooltip for="blockConsole" placement="right">可能有助于绕过部分控制台检测</wa-tooltip>
-                <wa-tooltip for="disableCacheApi" placement="right">可能导致使用了缓存功能的网站出现异常</wa-tooltip>
-                <wa-tooltip for="blockStringCodeExecute" placement="right">由于JS动态执行代码的方法实在太多 该功能覆盖并不完全</wa-tooltip>
-            </div>
+            <wa-tab-group placement="top">
+                <wa-tab panel="basic">基础</wa-tab>
+                <wa-tab panel="mock">模拟</wa-tab>
+                <wa-tab-panel name="basic">
+                    <div style="display: flex;flex-direction: column; gap: 10px;">
+                        <wa-callout variant="brand">
+                            <wa-icon name="circle-info" slot="icon"></wa-icon>
+                            <strong>建议在扩展设置页中关闭'收集各项错误'选项</strong><br>
+                            否则页面的异常可能会被浏览器误认为是扩展异常从而误报错
+                        </wa-callout>
+                        <wa-switch class="settingSwitch" settingKey="removeCsp" id="removeCsp">移除CSP限制</wa-switch>
+                        <wa-switch class="settingSwitch" settingKey="bypassConsoleDetect" id="bypassConsoleDetect">绕过控制台检测</wa-switch>
+                        <wa-switch class="settingSwitch" settingKey="blockClipboardWrite">屏蔽剪切板写入</wa-switch>
+                        <wa-switch class="settingSwitch" settingKey="disableFont">屏蔽页面加载自定义字体</wa-switch>
+                        <wa-switch class="settingSwitch" settingKey="blockConsole" id="blockConsole">阻止控制台输出</wa-switch>
+                        <wa-switch class="settingSwitch" settingKey="printStackInLogs">页面输出日志时附带调用栈</wa-switch>
+                        <wa-switch class="settingSwitch" settingKey="enableContextMenu">启用扩展右键菜单功能</wa-switch>
+                        <wa-switch class="settingSwitch" settingKey="stringDetectBypass">尝试绕过基于字符串的Hook检测</wa-switch>
+                        <wa-callout variant="warning">
+                            <wa-icon slot="icon" name="triangle-exclamation"></wa-icon>
+                            <strong>下列功能暂不完善或对原生行为破坏严重</strong><br />
+                            如果网页发生异常 请尝试关闭下方功能后刷新
+                        </wa-callout>
+                        <wa-switch class="settingSwitch" settingKey="blockError">屏蔽未捕获异常监听</wa-switch>
+                        <wa-switch class="settingSwitch" settingKey="blockStringCodeExecute"
+                            id="blockStringCodeExecute">阻止动态执行字符串形式代码</wa-switch>
+                        <wa-switch class="settingSwitch" settingKey="allowContextMenu">阻止拦截右键菜单</wa-switch>
+                        <wa-switch class="settingSwitch" settingKey="disableCacheApi"
+                            id="disableCacheApi">屏蔽缓存API</wa-switch>
+                        <wa-switch class="settingSwitch" settingKey="blockServiceWorker">屏蔽注册ServiceWorker</wa-switch>
+                        <wa-switch class="settingSwitch" settingKey="blockStorageOperation">屏蔽Storage修改操作</wa-switch>
+                        <wa-switch class="settingSwitch" id="experimentalWorkerInject"
+                            settingKey="injectWorker">实验性Worker注入</wa-switch>
+                    </div>
+                    <!-- tooltip -->
+                    <div>
+                        <wa-tooltip for="removeCsp" placement="right">该功能极其影响安全性 请仅在需要时启用</wa-tooltip>
+                        <wa-tooltip for="experimentalWorkerInject" placement="right">部分网站上需配合'移除CSP限制'才能生效</wa-tooltip>
+                        <wa-tooltip for="blockConsole" placement="right">可能有助于绕过部分控制台检测</wa-tooltip>
+                        <wa-tooltip for="disableCacheApi" placement="right">可能导致使用了缓存功能的网站出现异常</wa-tooltip>
+                        <wa-tooltip for="blockStringCodeExecute" placement="right">由于JS动态执行代码的方法实在太多 该功能覆盖并不完全</wa-tooltip>
+                        <wa-tooltip for="bypassConsoleDetect" placement="right">可能影响调试(部分日志会无法输出)</wa-tooltip>
+                    </div>
+                </wa-tab-panel>
+                <wa-tab-panel name="mock">
+                    <wa-select class="settingSelect" label="模拟语言及时区" settingKey="changeLanguageLocation">
+                        <wa-option value="unset" selected>关闭</wa-option>
+                        <wa-option value="en-US">美国</wa-option>
+                        <wa-option value="ja">日本</wa-option>
+                        <wa-option value="ko-KR">韩国</wa-option>
+                        <wa-option value="ru-RU">俄罗斯</wa-option>
+                        <wa-option value="en-GB">英国</wa-option>
+                        <wa-option value="en-SG">新加坡</wa-option>
+                        <wa-option value="fr-FR">法国</wa-option>
+                        <wa-option value="en-IN">印度</wa-option>
+                    </wa-select>
+                    <br>
+                    <wa-switch class="settingSwitch" settingKey="mockLocation">模拟地理位置</wa-switch>
+                    <wa-callout variant="brand" style="margin-top: 1%;">
+                        <wa-icon name="circle-info" slot="icon"></wa-icon>
+                        <strong>该功能只能修改定位(Geolocation)相关API的返回</strong><br>
+                        IP地址等信息无法被修改 请自行处理
+                    </wa-callout>
+                    <wa-callout variant="warning" style="margin-top: 0.5%;">
+                            <wa-icon slot="icon" name="triangle-exclamation"></wa-icon>
+                            <strong>中国大陆使用了不同于国际的坐标基准</strong><br />
+                            通常误差并不大 但如果需要模拟精准位置 需手动处理经纬度转换
+                        </wa-callout>
+                    <div style="display: flex;flex-direction: row;margin-top: 1%; gap: 1.5%;flex-basis:3;flex-wrap: wrap;">
+                        <wa-input class="mockLocationConfigInput" label="经度" cfg="latitude" max="180" min="0" size="s" type="number"></wa-input>
+                        <wa-input class="mockLocationConfigInput" label="纬度" cfg="longitude" max="90" min="0" size="s" type="number"></wa-input>
+                        <wa-input class="mockLocationConfigInput" label="高度" cfg="altitude" size="s" type="number" placeholder="非必填 留空将返回null"></wa-input>
+                        <wa-input class="mockLocationConfigInput" label="经纬度精度" cfg="accuracy" size="s" type="number"></wa-input>
+                        <wa-input class="mockLocationConfigInput" label="高度精度" cfg="altitudeAccuracy" size="s" type="number" placeholder="非必填 留空将返回null"></wa-input>
+                        <wa-input class="mockLocationConfigInput" label="角度" cfg="heading" min="0" max="360" size="s" type="number" placeholder="非必填 留空将返回null" style="width: 15%;"></wa-input>
+                        <wa-input class="mockLocationConfigInput" label="移速" cfg="speed" min="0" size="s" type="number" placeholder="非必填 留空将返回null"></wa-input>
+                    </div>
+                    <wa-button style="width: 50%;margin-left: 25%;margin-top: 1%;" id="saveLocationMockConfig">保存</wa-button>
+                </wa-tab-panel>
+            </wa-tab-group>
         </wa-tab-panel>
         <wa-tab-panel name="scripts">
             <wa-callout variant="danger" id="enableChromeUserScriptTip" hidden>
@@ -87,12 +119,12 @@
                 <b style="font-size: xx-large;">Kyouka</b>
                 <span style="font-size: larger;color: gray;" id="versionElement"></span>
                 <span style="font-size: larger;">Web开发者实用小工具合集</span>
-                <span style="font-size: medium;color: whitesmoke;">想念是会呼吸的痛</span>
                 <wa-button pill id="checkUpdateButton">
                     <wa-icon name="refresh"></wa-icon>
                     检查更新
                 </wa-button>
-                <wa-button style="margin-top: 1%;" pill href="https://github.com/NativeStar/Kyouka" target="_blank" appearance="outlined" variant="brand">
+                <wa-button style="margin-top: 1%;" pill href="https://github.com/NativeStar/Kyouka" target="_blank"
+                    appearance="outlined" variant="brand">
                     <wa-icon name="home"></wa-icon>
                     项目仓库
                 </wa-button>

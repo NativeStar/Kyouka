@@ -53,3 +53,6 @@ export function getWorkerInjectBootstrapCode(workerType: WorkerType, preloadUrl:
         return `import "${preloadUrl}"\n`
     }
 }
+export function getRandom(min: number, max: number) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}

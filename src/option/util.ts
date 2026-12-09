@@ -20,7 +20,15 @@ export async function playButtonCheckChangeAudio(isEnable: boolean) {
     firstOscillator.stop(audioContext.currentTime + 0.1);
     lastOscillator.stop(audioContext.currentTime + 0.2);
 }
-export async function getChromeConfig<T = any>(key: string, defaultValue: T): Promise<T> {
+export async function getChromeConfig<T = any>(key: string, defaultValue: T, skipCache = false): Promise<T> {
+    if (!skipCache) {
+        const result = await chrome.storage.local.get<{ [key: string]: boolean | string }>(key);
+        if (Reflect.has(result, key)) {
+            return result[key] as T;
+        } else {
+            return defaultValue;
+        }
+    }
     const result = tempedConfig ?? await chrome.storage.local.get<{ [key: string]: boolean | string }>(key);
     //进行配置缓存
     if (!tempedConfig) tempedConfig = result;

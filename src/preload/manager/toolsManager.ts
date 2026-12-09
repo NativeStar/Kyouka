@@ -14,6 +14,7 @@ import { BlockServiceWorker } from "../tools/blockServiceWorker";
 import { BlockStorageOperation } from "../tools/blockStorageOperation";
 import { ChangeLanguageLocation } from "../tools/changeLanguageLocation";
 import { isRunningInWorker } from "../util";
+import { MockLocation } from "../tools/mockLocation";
 
 export class ToolManager {
     private toolsConfigList = {
@@ -29,6 +30,7 @@ export class ToolManager {
         blockServiceWorker: new BlockServiceWorker(),
         blockStorageOperation: new BlockStorageOperation(),
         changeLanguageLocation: new ChangeLanguageLocation(),
+        mockLocation:new MockLocation(),
     } as const;
     private preHooksMethodList: PreHookOption[];
     private hooker: Hooker;

@@ -10,9 +10,10 @@ import "@awesome.me/webawesome/dist/components/option/option.js"
 import "@awesome.me/webawesome/dist/components/tooltip/tooltip.js"
 import "@awesome.me/webawesome/dist/components/callout/callout.js"
 import "@awesome.me/webawesome/dist/components/divider/divider.js"
+import "@awesome.me/webawesome/dist/components/input/input.js";
 
 import "./components/userScriptItem";
-import { VERSION_CODE } from "../types";
+import { DefaultExtensionConfig, VERSION_CODE } from "../types";
 import { getChromeConfig, playButtonCheckChangeAudio } from "./util";
 import { UserScriptManager } from "./userScript/manager";
 import type WaButton from "@awesome.me/webawesome/dist/components/button/button.js";
@@ -157,7 +158,7 @@ async function init() {
             const rawResp = await fetch("https://raw.githubusercontent.com/NativeStar/Kyouka/master/update.json", { cache: "no-store" })
             const updateJson = await rawResp.json()
             if (updateJson.versionCode > VERSION_CODE) {
-                open("https://github.com/NativeStar/Kyouka/releases","_blank")
+                open("https://github.com/NativeStar/Kyouka/releases", "_blank")
             } else {
                 alert("当前已经是最新版本")
             }
@@ -166,6 +167,51 @@ async function init() {
         } finally {
             checkUpdateButton.loading = false
         }
+    });
+    // 位置模拟配置显示初始化
+    (async () => {
+        const inputsList = document.getElementsByClassName("mockLocationConfigInput")
+        const mockLocationConfig = await getChromeConfig<typeof DefaultExtensionConfig.mockLocationConfig>("mockLocationConfig", {
+            latitude: 0,
+            longitude: 0,
+            altitude: null,
+            accuracy: 100,
+            altitudeAccuracy: null,
+            heading: null,
+            speed: null
+        }, true);
+        for (let element of inputsList) {
+            const cfgKey = element.getAttribute("cfg");
+            if (!cfgKey || !(cfgKey in mockLocationConfig)) continue
+            const cfgValue = mockLocationConfig[cfgKey as keyof typeof mockLocationConfig]
+            if (cfgValue == null) continue
+            (element as HTMLInputElement).value = cfgValue.toString()
+        }
+    })();
+    // 位置模拟配置保存
+    document.getElementById("saveLocationMockConfig")!.addEventListener("click", () => {
+        const inputsList = document.getElementsByClassName("mockLocationConfigInput")
+        const tempMockLocationConfig: typeof DefaultExtensionConfig.mockLocationConfig = {
+            latitude: 0,
+            longitude: 0,
+            altitude: null,
+            accuracy: 100,
+            altitudeAccuracy: null,
+            heading: null,
+            speed: null
+        };
+        for (let element of inputsList) {
+            const cfgKey = element.getAttribute("cfg");
+            if (!cfgKey || !(cfgKey in tempMockLocationConfig)) continue
+            const cfgValue = (element as HTMLInputElement).value
+            if (cfgValue === null || cfgValue === "") {
+                (tempMockLocationConfig[cfgKey as keyof typeof tempMockLocationConfig] as number | null) = null
+            } else {
+                (tempMockLocationConfig[cfgKey as keyof typeof tempMockLocationConfig] as number | null) = parseFloat(cfgValue)
+            }
+        }
+        chrome.storage.local.set({ ["mockLocationConfig"]: tempMockLocationConfig });
+        alert("保存成功")
     })
 }
 init();
