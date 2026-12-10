@@ -1,4 +1,4 @@
-import type { WaSwitch } from "@awesome.me/webawesome/dist/ssr/all.js";
+import type { WaSwitch, WaToast } from "@awesome.me/webawesome/dist/ssr/all.js";
 import { UserScriptManager } from "../userScript/manager";
 import { playEffectAudio } from "../util";
 
@@ -73,6 +73,13 @@ export class UserScriptListItem extends HTMLElement {
             await UserScriptManager.deleteUserScript(this.scriptId);
             this.remove();
             playEffectAudio()
+            const toast = document.getElementById("waToast")! as WaToast
+            toast.create("删除成功", {
+                icon: "check",
+                variant: "success",
+                size: "s",
+                duration: 5000
+            })
         });
         deleteButton.append(deleteButtonIcon);
         // 分割线

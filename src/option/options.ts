@@ -11,16 +11,19 @@ import "@awesome.me/webawesome/dist/components/tooltip/tooltip.js"
 import "@awesome.me/webawesome/dist/components/callout/callout.js"
 import "@awesome.me/webawesome/dist/components/divider/divider.js"
 import "@awesome.me/webawesome/dist/components/input/input.js";
+import "@awesome.me/webawesome/dist/components/toast/toast.js";
 
 import "./components/userScriptItem";
 import { DefaultExtensionConfig, VERSION_CODE } from "../types";
 import { getChromeConfig, playButtonCheckChangeAudio, playEffectAudio } from "./util";
 import { UserScriptManager } from "./userScript/manager";
 import type WaButton from "@awesome.me/webawesome/dist/components/button/button.js";
+import type { WaToast } from "@awesome.me/webawesome/dist/ssr/all.js";
 
 async function init() {
     // 开关控件
     const settingSwitches = document.getElementsByClassName("settingSwitch");
+    const toast = document.getElementById("waToast")! as WaToast
     for (const switchElement of settingSwitches) {
         const targetSettingKey = switchElement.getAttribute("settingKey")!;
         getChromeConfig<boolean>(targetSettingKey, false).then(isChecked => {
@@ -60,11 +63,21 @@ async function init() {
     const importScriptButton = document.getElementById("importScriptButton") as WaButton
     importScriptButton.addEventListener("click", async () => {
         if (!("showOpenFilePicker" in window)) {
-            alert("当前浏览器不支持showOpenFilePicker")
+            toast.create("当前浏览器不支持showOpenFilePicker", {
+                icon: "triangle-exclamation",
+                variant: "danger",
+                size: "s",
+                duration: 5000
+            })
             return
         }
         if (!await UserScriptManager.isChromeUserScriptEnabled()) {
-            alert('请先在Chrome中启用"允许用户脚本"功能');
+            toast.create('请先在Chrome中启用"允许用户脚本"功能', {
+                icon: "triangle-exclamation",
+                variant: "danger",
+                size: "s",
+                duration: 5000
+            })
             return
         }
         try {
@@ -72,7 +85,12 @@ async function init() {
             if (pickFile.length === 0) {
                 return
             } else if (pickFile.length > 1) {
-                alert("请仅选择一个文件")
+                toast.create("请仅选择一个文件", {
+                    icon: "triangle-exclamation",
+                    variant: "danger",
+                    size: "s",
+                    duration: 5000
+                })
                 return
             }
             const targetFile = pickFile[0];
@@ -80,7 +98,12 @@ async function init() {
             importScriptButton.loading = true
             const file = await targetFile.getFile()
             if (!file.name.endsWith(".js")) {
-                alert("请选择一个js文件\nts mjs等格式也是不支持的");
+                toast.create("请选择一个js文件\nts、mjs等格式也是不支持的", {
+                    icon: "triangle-exclamation",
+                    variant: "danger",
+                    size: "s",
+                    duration: 5000
+                })
                 importScriptButton.loading = false
                 return
             }
@@ -132,10 +155,21 @@ async function init() {
                 userScriptListElement.append(userScriptItem);
 
             }
+            toast.create("安装成功", {
+                icon: "check",
+                variant: "success",
+                size: "s",
+                duration: 5000
+            })
         } catch (e) {
             if ((e as Error).message.includes("The user aborted a request.")) return
             console.error(e);
-            alert("发生异常 详见控制台")
+            toast.create("发生异常 详见控制台", {
+                icon: "triangle-exclamation",
+                variant: "danger",
+                size: "s",
+                duration: 5000
+            })
         } finally {
             importScriptButton.loading = false
         }
@@ -160,10 +194,20 @@ async function init() {
             if (updateJson.versionCode > VERSION_CODE) {
                 open("https://github.com/NativeStar/Kyouka/releases", "_blank")
             } else {
-                alert("当前已经是最新版本")
+                toast.create("当前已经是最新版本", {
+                    icon: "check",
+                    variant: "success",
+                    size: "s",
+                    duration: 5000
+                })
             }
         } catch (error) {
-            alert("检查更新失败 请检查网络\n确保浏览器能够连接到Github")
+            toast.create("检查更新失败 请检查网络\n确保浏览器能够连接到Github", {
+                icon: "circle-exclamation",
+                variant: "warning",
+                size: "s",
+                duration: 5000
+            })
         } finally {
             checkUpdateButton.loading = false
         }
@@ -212,7 +256,12 @@ async function init() {
         }
         chrome.storage.local.set({ ["mockLocationConfig"]: tempMockLocationConfig });
         playEffectAudio()
-        alert("保存成功")
+        toast.create("保存成功", {
+            icon: "check",
+            variant: "success",
+            size: "s",
+            duration: 5000
+        })
     })
 }
 init();
