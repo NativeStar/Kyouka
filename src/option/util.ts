@@ -1,25 +1,5 @@
 const audioContext = new AudioContext();
 let tempedConfig: { [key: string]: string | boolean };
-export async function playButtonCheckChangeAudio(isEnable: boolean) {
-    if (audioContext.state === 'suspended') {
-        await audioContext.resume();
-    }
-    const firstOscillator = audioContext.createOscillator();
-    const gainNode = audioContext.createGain();
-    firstOscillator.type = 'triangle';
-    firstOscillator.frequency.value = isEnable ? 550 : 920;
-    firstOscillator.connect(gainNode);
-    const lastOscillator = audioContext.createOscillator();
-    lastOscillator.type = 'triangle';
-    lastOscillator.frequency.value = isEnable ? 920 : 550;
-    lastOscillator.connect(gainNode);
-    gainNode.connect(audioContext.destination);
-    gainNode.gain.setValueAtTime(0.15, audioContext.currentTime);
-    firstOscillator.start();
-    lastOscillator.start(audioContext.currentTime + 0.1);
-    firstOscillator.stop(audioContext.currentTime + 0.1);
-    lastOscillator.stop(audioContext.currentTime + 0.2);
-}
 // Ai写的
 export async function playEffectAudio() {
     if (audioContext.state === 'suspended') {

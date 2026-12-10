@@ -15,7 +15,7 @@ import "@awesome.me/webawesome/dist/components/toast/toast.js";
 
 import "./components/userScriptItem";
 import { DefaultExtensionConfig, VERSION_CODE } from "../types";
-import { getChromeConfig, playButtonCheckChangeAudio, playEffectAudio } from "./util";
+import { getChromeConfig, playEffectAudio } from "./util";
 import { UserScriptManager } from "./userScript/manager";
 import type WaButton from "@awesome.me/webawesome/dist/components/button/button.js";
 import type { WaToast } from "@awesome.me/webawesome/dist/ssr/all.js";
@@ -31,7 +31,7 @@ async function init() {
         });
         switchElement.addEventListener("change", () => {
             chrome.storage.local.set({ [targetSettingKey]: (switchElement as HTMLInputElement).checked });
-            playButtonCheckChangeAudio((switchElement as HTMLInputElement).checked);
+            playEffectAudio();
         });
     }
     //select控件
@@ -43,7 +43,7 @@ async function init() {
         });
         selectElement.addEventListener("change", () => {
             chrome.storage.local.set({ [targetSettingKey]: (selectElement as HTMLSelectElement).value });
-            playButtonCheckChangeAudio((selectElement as HTMLSelectElement).value !== "unset");
+            playEffectAudio();
         });
     }
     // 用户脚本列表
