@@ -14,7 +14,7 @@ import "@awesome.me/webawesome/dist/components/input/input.js";
 
 import "./components/userScriptItem";
 import { DefaultExtensionConfig, VERSION_CODE } from "../types";
-import { getChromeConfig, playButtonCheckChangeAudio } from "./util";
+import { getChromeConfig, playButtonCheckChangeAudio, playEffectAudio } from "./util";
 import { UserScriptManager } from "./userScript/manager";
 import type WaButton from "@awesome.me/webawesome/dist/components/button/button.js";
 
@@ -211,6 +211,7 @@ async function init() {
             }
         }
         chrome.storage.local.set({ ["mockLocationConfig"]: tempMockLocationConfig });
+        playEffectAudio()
         alert("保存成功")
     })
 }

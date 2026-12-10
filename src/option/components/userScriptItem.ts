@@ -1,5 +1,6 @@
 import type { WaSwitch } from "@awesome.me/webawesome/dist/ssr/all.js";
 import { UserScriptManager } from "../userScript/manager";
+import { playEffectAudio } from "../util";
 
 export class UserScriptListItem extends HTMLElement {
     private scriptName: string = "";
@@ -35,6 +36,7 @@ export class UserScriptListItem extends HTMLElement {
             scriptSwitch.disabled = true;
             await UserScriptManager[scriptSwitch.checked ? "enableUserScript" : "disableUserScript"](this.scriptId);
             scriptSwitch.disabled = false;
+            playEffectAudio()
         });
         // 脚本名
         const scriptNameElement = document.createElement("strong");
@@ -70,6 +72,7 @@ export class UserScriptListItem extends HTMLElement {
             deleteButton.loading = true;
             await UserScriptManager.deleteUserScript(this.scriptId);
             this.remove();
+            playEffectAudio()
         });
         deleteButton.append(deleteButtonIcon);
         // 分割线
