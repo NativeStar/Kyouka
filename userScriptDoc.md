@@ -6,7 +6,7 @@
 ## 格式
 需要在脚本中导出特定名称的元数据对象
 
-导入时脚本不会被执行 因此请不要在元数据块中执行代码!
+导入时脚本不会被执行 因此请不要在元数据块中尝试执行代码(动态获取元数据 拼接字符串等)!
 
 元数据格式:
 ```javascript
@@ -14,7 +14,7 @@ export const KyoukaScriptMetadata = {
     name: "KyoukaUserScriptDemoName",//脚本名称
     id: "demoId",//脚本唯一id
     description: "demoDescription",//脚本描述
-    versionCode: 1,//脚本版本号 暂时用不上
+    versionCode: 1,//脚本版本号 用于降级安装时发出提醒
     versionName: "1.0.0",//脚本版本名(会对外显示)
     scope: ["*://*/*"]//脚本作用域
 };
