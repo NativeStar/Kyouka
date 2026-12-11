@@ -15,7 +15,6 @@ import { BlockStorageOperation } from "../tools/blockStorageOperation";
 import { ChangeLanguageLocation } from "../tools/changeLanguageLocation";
 import { isRunningInWorker } from "../util";
 import { MockLocation } from "../tools/mockLocation";
-
 export class ToolManager {
     private toolsConfigList = {
         bypassConsoleDetect: new ConsoleDetectBypass(),
