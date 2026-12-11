@@ -3,7 +3,6 @@ import { messageHandle, rightClickMenuHandle } from "./handle.js";
 import { sendDaemonEvent } from "./util.js";
 let config: ExtensionConfig | {} = {};
 // 消息事件
-// TODO 虚拟定位?
 chrome.runtime.onMessage.addListener(messageHandle);
 if (!chrome.contextMenus.onClicked.hasListener(rightClickMenuHandle)) {
     chrome.contextMenus.onClicked.addListener(rightClickMenuHandle);
