@@ -50,3 +50,26 @@ export async function getChromeConfig<T = any>(key: string, defaultValue: T, ski
         return defaultValue;
     }
 }
+export function showConfirm(content: string) {
+    return new Promise<boolean>(resolve => {
+        const dialog = document.getElementById("waDialog")! as HTMLDialogElement;
+        const dialogText = document.getElementById("dialogText")! as HTMLSpanElement
+        const cancelButton = document.getElementById("dialogButtonCancel")! as HTMLButtonElement
+        const okButton = document.getElementById("dialogButtonOk")! as HTMLButtonElement
+        dialogText.innerText = content
+        // 不延迟返回的话连续弹窗时之后的弹窗会直接吞掉 卡死await
+        cancelButton.addEventListener("click", () => {
+            dialog.open = false
+            setTimeout(() => {
+                resolve(false)
+            }, 150);
+        })
+        okButton.addEventListener("click", () => {
+            dialog.open = false
+            setTimeout(() => {
+                resolve(true)
+            }, 150);
+        })
+        dialog.open = true
+    })
+}

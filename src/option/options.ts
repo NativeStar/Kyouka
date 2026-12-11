@@ -12,10 +12,11 @@ import "@awesome.me/webawesome/dist/components/callout/callout.js"
 import "@awesome.me/webawesome/dist/components/divider/divider.js"
 import "@awesome.me/webawesome/dist/components/input/input.js";
 import "@awesome.me/webawesome/dist/components/toast/toast.js";
+import "@awesome.me/webawesome/dist/components/dialog/dialog.js"
 
 import "./components/userScriptItem";
 import { DefaultExtensionConfig, VERSION_CODE } from "../types";
-import { getChromeConfig, playEffectAudio } from "./util";
+import { getChromeConfig, playEffectAudio, showConfirm } from "./util";
 import { UserScriptManager } from "./userScript/manager";
 import type WaButton from "@awesome.me/webawesome/dist/components/button/button.js";
 import type { WaToast } from "@awesome.me/webawesome/dist/ssr/all.js";
@@ -111,13 +112,13 @@ async function init() {
             const scriptMetadata = await UserScriptManager.parseRawUserScriptCode(fileText);
             if (!scriptMetadata) {
                 importScriptButton.loading = false
-                if (confirm("所选脚本不是有效的Kyouka UserScript\n详情请参考官网脚本教程\n是否需要打开相关教程?")) {
+                if (await showConfirm("所选脚本不是有效的Kyouka UserScript\n详情请参考官网脚本教程\n是否需要打开相关教程?")) {
                     open("https://github.com/NativeStar/Kyouka/blob/master/userScriptDoc.md", "_blank")
                 }
                 return
             }
             const isScriptInstalled = await UserScriptManager.isInstalled(scriptMetadata.id);
-            if (!confirm(`确定${isScriptInstalled ? "更新" : "安装"}此脚本?\n脚本名: ${scriptMetadata.name}\n描述: ${scriptMetadata.description}\n脚本版本: ${scriptMetadata.versionName}(${scriptMetadata.versionCode})`)) {
+            if (!await showConfirm(`确定${isScriptInstalled ? "更新" : "安装"}此脚本?\n脚本名: ${scriptMetadata.name}\n描述: ${scriptMetadata.description}\n脚本版本: ${scriptMetadata.versionName}(${scriptMetadata.versionCode})`)) {
                 importScriptButton.loading = false
                 return
             }
@@ -126,7 +127,7 @@ async function init() {
                 if (oldScriptData) {
                     if (oldScriptData.versionCode > scriptMetadata.versionCode) {
                         //降级警告
-                        if (!confirm("警告:所选脚本版本号低于当前已安装的版本\n降级可能导致脚本功能出现异常\n确定继续?")) {
+                        if (!await showConfirm("警告:所选脚本版本号低于当前已安装的版本\n降级可能导致脚本功能出现异常\n确定继续?")) {
                             importScriptButton.loading = false
                             return
                         }

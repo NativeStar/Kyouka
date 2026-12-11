@@ -1,6 +1,6 @@
 import type { WaSwitch, WaToast } from "@awesome.me/webawesome/dist/ssr/all.js";
 import { UserScriptManager } from "../userScript/manager";
-import { playEffectAudio } from "../util";
+import { playEffectAudio, showConfirm } from "../util";
 
 export class UserScriptListItem extends HTMLElement {
     private scriptName: string = "";
@@ -66,7 +66,7 @@ export class UserScriptListItem extends HTMLElement {
         deleteButtonIcon.setAttribute("name", "trash");
         deleteButtonIcon.setAttribute("size", "small");
         deleteButton.addEventListener("click", async () => {
-            if (!confirm(`确定删除"${this.scriptName}" ?`)) {
+            if (!await showConfirm(`确定删除"${this.scriptName}" ?`)) {
                 return;
             }
             deleteButton.loading = true;
