@@ -34,6 +34,13 @@ function initEventHandler() {
     // 使用动态的扩展id作为事件名 避免被页面的自定义事件撞上
     document.addEventListener(`${chrome.runtime.id}-contentEvent`, async (e) => {
         if (!Reflect.has(e, "detail")) return;
+        // 存活检测
+        try {
+            await chrome.runtime.sendMessage({ type: "ping" });
+        } catch (error) {
+            alert("由于状态异常该功能无法使用 可能是更新扩展后页面未刷新导致\n建议刷新页面后重试")
+            return
+        }
         const detail: string = (e as CustomEvent).detail;
         switch (detail) {
             case "injectCssByExtension":
