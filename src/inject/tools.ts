@@ -1201,5 +1201,20 @@ CPU核数:${navigator.hardwareConcurrency} 内存:${navigator.deviceMemory ? `${
             }
             showToast("已清除缓存")
         })
+    },
+    "hoverHidden": () => {
+        try {
+            const link = document.createElement("style");
+            link.innerText = `
+                *:hover {
+                    visibility:hidden;
+                }
+            `
+            document.head.appendChild(link);
+            showToast("满足你")
+        } catch (error) {
+            alert("执行失败 详见控制台")
+            originObjectReference.console.log(error);
+        }
     }
 }
