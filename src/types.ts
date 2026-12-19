@@ -25,7 +25,8 @@ export const DefaultExtensionConfig = {
         altitudeAccuracy: null,
         heading: null,
         speed: null
-    }
+    },
+    enchantConsoleDetectBypass:false
 };
 export type ExtensionConfig = typeof DefaultExtensionConfig;
 export type IpcObject = {

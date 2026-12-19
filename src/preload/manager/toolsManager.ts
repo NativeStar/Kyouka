@@ -15,6 +15,7 @@ import { BlockStorageOperation } from "../tools/blockStorageOperation";
 import { ChangeLanguageLocation } from "../tools/changeLanguageLocation";
 import { isRunningInWorker } from "../util";
 import { MockLocation } from "../tools/mockLocation";
+import { EnchantConsoleDetectBypass } from "../tools/enchantConsoleDetectBypass";
 export class ToolManager {
     private toolsConfigList = {
         bypassConsoleDetect: new ConsoleDetectBypass(),
@@ -29,7 +30,8 @@ export class ToolManager {
         blockServiceWorker: new BlockServiceWorker(),
         blockStorageOperation: new BlockStorageOperation(),
         changeLanguageLocation: new ChangeLanguageLocation(),
-        mockLocation:new MockLocation(),
+        mockLocation: new MockLocation(),
+        enchantConsoleDetectBypass: new EnchantConsoleDetectBypass(),
     } as const;
     private preHooksMethodList: PreHookOption[];
     private hooker: Hooker;

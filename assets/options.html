@@ -40,6 +40,7 @@
                             如果网页发生异常 请尝试关闭下方功能后刷新
                         </wa-callout>
                         <wa-switch class="settingSwitch" settingKey="blockError">屏蔽未捕获异常监听</wa-switch>
+                        <wa-switch class="settingSwitch" settingKey="enchantConsoleDetectBypass" id="enchantConsoleDetectBypass">增强控制台反检测</wa-switch>
                         <wa-switch class="settingSwitch" settingKey="blockStringCodeExecute"
                             id="blockStringCodeExecute">阻止动态执行字符串形式代码</wa-switch>
                         <wa-switch class="settingSwitch" settingKey="allowContextMenu">阻止拦截右键菜单</wa-switch>
@@ -59,6 +60,7 @@
                         <wa-tooltip for="blockStringCodeExecute" placement="right">由于JS动态执行代码的方法实在太多
                             该功能覆盖并不完全</wa-tooltip>
                         <wa-tooltip for="bypassConsoleDetect" placement="right">可能影响调试(部分日志会无法输出)</wa-tooltip>
+                        <wa-tooltip for="enchantConsoleDetectBypass" placement="right">应对一种罕见的控制台检测方案 功能不稳定 请务必按需使用</wa-tooltip>
                     </div>
                 </wa-tab-panel>
                 <wa-tab-panel name="mock">

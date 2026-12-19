@@ -1,10 +1,18 @@
 import { type Hooker } from "js-hooker";
-import { type PreHookOption } from "../../types";
+import { type ExtensionConfig, type PreHookOption } from "../../types";
 import { AbstractTool } from "../classes/abstractTool";
 import { isRunningInWorker } from "../util";
+import { EnchantConsoleDetectBypass } from "./enchantConsoleDetectBypass"
 const isInWorker = isRunningInWorker();
+let originConsoleWarn: typeof console.warn | null = null
 //不移出来某些情况下会崩溃
-function isSensitiveType(item: any) {
+function isSensitiveType(item: any, isEnchantBypassEnabled: boolean) {
+    if (isEnchantBypassEnabled && item instanceof Error) {
+        if (originConsoleWarn) {
+            originConsoleWarn("Kyouka:这可能是一种罕见的控制台检测方案 该日志内含一个Error对象 一旦对象显示即触发检测 请自行决定是否查看",EnchantConsoleDetectBypass.wrapErrorMessage(item))
+        }
+        return true
+    }
     if (isInWorker) {
         if (item instanceof Function || item instanceof RegExp || item instanceof Date || item instanceof Array) {
             return true
@@ -18,9 +26,9 @@ function isSensitiveType(item: any) {
 }
 export class ConsoleDetectBypass extends AbstractTool {
     private unmountController: AbortController = new AbortController();
-    private LogsBeforeMethodInvokeFunction(args: any[], abortController: AbortController) {
+    private LogsBeforeMethodInvokeFunction(args: any[], abortController: AbortController, isEnchantBypassEnabled: boolean) {
         for (let i = 0; i < args.length; i++) {
-            if (isSensitiveType(args[i])) {
+            if (isSensitiveType(args[i], isEnchantBypassEnabled)) {
                 args[i] = null
             }
         }
@@ -33,7 +41,7 @@ export class ConsoleDetectBypass extends AbstractTool {
             event.stopImmediatePropagation();
         }
     }
-    onMount(_config: never, hooker: Hooker): void {
+    onMount(config: ExtensionConfig, hooker: Hooker): void {
         hooker.hookMethod(console, "table", {
             beforeMethodInvoke(_args, abortController) {
                 // 正常极少用+性能太差 直接屏蔽
@@ -41,19 +49,19 @@ export class ConsoleDetectBypass extends AbstractTool {
             },
         });
         hooker.hookMethod(console, "debug", {
-            beforeMethodInvoke: this.LogsBeforeMethodInvokeFunction
+            beforeMethodInvoke: (args, abortController) => this.LogsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
         })
         hooker.hookMethod(console, "log", {
-            beforeMethodInvoke: this.LogsBeforeMethodInvokeFunction
+            beforeMethodInvoke: (args, abortController) => this.LogsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
         });
         hooker.hookMethod(console, "info", {
-            beforeMethodInvoke: this.LogsBeforeMethodInvokeFunction
+            beforeMethodInvoke: (args, abortController) => this.LogsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
         });
         hooker.hookMethod(console, "warn", {
-            beforeMethodInvoke: this.LogsBeforeMethodInvokeFunction
+            beforeMethodInvoke: (args, abortController) => this.LogsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
         });
         hooker.hookMethod(console, "error", {
-            beforeMethodInvoke: this.LogsBeforeMethodInvokeFunction
+            beforeMethodInvoke: (args, abortController) => this.LogsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
         });
         hooker.hookMethod(console, "dir", {
             beforeMethodInvoke(_args, abortController) {
@@ -70,6 +78,7 @@ export class ConsoleDetectBypass extends AbstractTool {
                 abortController.abort();
             }
         });
+        originConsoleWarn = hooker.originReference.console.warn
     }
     onPreload(): void {
         if (!isRunningInWorker()) {
