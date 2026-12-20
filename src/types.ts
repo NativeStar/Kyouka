@@ -114,6 +114,12 @@ export const languageLocations: {
         navigatorLanguages: ["en-IN", "en-US", "en", "hi"],
         acceptLanguage: "en-IN,en-US;q=0.9,en;q=0.8,hi;q=0.7",
         locationString: "India Standard Time"
+    },
+    "vi-VN": {
+        timezone: "Asia/Ho_Chi_Minh",
+        navigatorLanguages: ["vi-VN", "vi", "en-US", "en"],
+        acceptLanguage: "vi-VN,vi;q=0.9,en-US;q=0.8,en;q=0.7",
+        locationString: "Giờ Đông Dương"
     }
 }
 export interface UserScriptMetadata {

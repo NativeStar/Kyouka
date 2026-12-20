@@ -18,7 +18,7 @@ export class ChangeLanguageLocation extends AbstractTool {
             console.error(`Invalid language location: ${config.changeLanguageLocation}`);
             return
         }
-        if (!isRunningInWorker()){
+        if (!isRunningInWorker()) {
             hooker.hookAccessor(Navigator.prototype, "language", {
                 beforeGetterInvoke(abortController, _thisArg, tempMethodResult) {
                     tempMethodResult.current = targetLanguage
@@ -70,8 +70,9 @@ export class ChangeLanguageLocation extends AbstractTool {
                     tempMethodResult.current = NaN;
                     return
                 }
+                const epochMilliseconds = (thisArg as Date).getTime();
                 tempMethodResult.current = -(Temporal.Instant
-                    .fromEpochMilliseconds(currentTime)
+                    .fromEpochMilliseconds(epochMilliseconds)
                     .toZonedDateTimeISO(targetTimezone)
                     .offsetNanoseconds / 60_000_000_000);
             }
