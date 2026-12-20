@@ -1,7 +1,7 @@
 {
   "name": "Kyouka",
   "description": "得不到的永远在骚动",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "manifest_version": 3,
   "permissions": [
     "scripting",
