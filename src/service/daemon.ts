@@ -1,4 +1,4 @@
-import { DefaultExtensionConfig, type ExtensionConfig, languageLocations, type UserScriptPersist } from "../types.js";
+import { DefaultExtensionConfig, type ExtensionConfig, languageLocations, type UserScriptPersist, VERSION_CODE } from "../types.js";
 import { messageHandle, rightClickMenuHandle } from "./handle.js";
 import { sendDaemonEvent } from "./util.js";
 let config: ExtensionConfig | {} = {};
@@ -38,6 +38,7 @@ chrome.runtime.onStartup.addListener(() => {
             [removeCsp ? "enableRulesetIds" : "disableRulesetIds"]: ["removeCsp"]
         });
         ensureUserScripts();
+        mergedConfig.autoCheckUpdate && checkUpdate();
     });
 });
 // action
@@ -102,6 +103,13 @@ chrome.webNavigation.onCommitted.addListener(async (details) => {
         args: [config as ExtensionConfig, workerPreloadUrl]
     }).catch(e => console.log(e))
 });
+chrome.notifications.onClicked.addListener(async (notificationId: string) => {
+    if (notificationId === "updateNotification") {
+        chrome.tabs.create({
+            url: "https://github.com/NativeStar/Kyouka/releases"
+        })
+    }
+})
 function onSettingChange(change: { [key: string]: chrome.storage.StorageChange; }) {
     const changeKey = Reflect.ownKeys(change)[0];
     switch (changeKey) {
@@ -257,5 +265,24 @@ async function ensureUserScripts() {
         }
     } catch (error) {
         console.error(error);
+    }
+}
+async function checkUpdate() {
+    console.log("start auto check update");
+    try {
+        const rawResp = await fetch("https://raw.githubusercontent.com/NativeStar/Kyouka/master/update.json", { cache: "no-store" })
+        const updateJson = await rawResp.json()
+        if (updateJson.versionCode > VERSION_CODE) {
+            chrome.notifications.create("updateNotification", {
+                title: "发现新版本",
+                message: "扩展Kyouka可更新 点击跳转到发布页",
+                type: "basic",
+                iconUrl: chrome.runtime.getURL("./icons/icon128.png")
+            })
+        }else{
+            console.log("Current is latest version");
+        }
+    } catch (error) {
+        console.error("Failed to check update", error);
     }
 }

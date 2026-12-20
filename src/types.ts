@@ -1,5 +1,5 @@
 import { type HookType } from "js-hooker";
-export const VERSION_CODE = 2;
+export const VERSION_CODE = 3;
 export const DefaultExtensionConfig = {
     removeCsp: false,
     bypassConsoleDetect: false,
@@ -26,7 +26,8 @@ export const DefaultExtensionConfig = {
         heading: null,
         speed: null
     },
-    enchantConsoleDetectBypass:false
+    enchantConsoleDetectBypass: false,
+    autoCheckUpdate: true
 };
 export type ExtensionConfig = typeof DefaultExtensionConfig;
 export type IpcObject = {
