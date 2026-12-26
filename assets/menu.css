@@ -112,6 +112,7 @@ label:not([class*="keepCursor"]) {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    font-size: clamp(12px, 0.93vw, 16px);
     touch-action: none;
 }
 
