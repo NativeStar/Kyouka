@@ -9,7 +9,7 @@ let originConsoleWarn: typeof console.warn | null = null
 function isSensitiveType(item: any, isEnchantBypassEnabled: boolean) {
     if (isEnchantBypassEnabled && item instanceof Error) {
         if (originConsoleWarn) {
-            originConsoleWarn("Kyouka:这可能是一种罕见的控制台检测方案 该日志内含一个Error对象 一旦对象显示即触发检测 请自行决定是否查看",EnchantConsoleDetectBypass.wrapErrorMessage(item))
+            originConsoleWarn("Kyouka:这可能是一种罕见的控制台检测方案 该日志内含一个Error对象 一旦对象显示即触发检测 请自行决定是否查看", EnchantConsoleDetectBypass.wrapErrorMessage(item))
         }
         return true
     }
@@ -26,7 +26,7 @@ function isSensitiveType(item: any, isEnchantBypassEnabled: boolean) {
 }
 export class ConsoleDetectBypass extends AbstractTool {
     private unmountController: AbortController = new AbortController();
-    private LogsBeforeMethodInvokeFunction(args: any[], abortController: AbortController, isEnchantBypassEnabled: boolean) {
+    static logsBeforeMethodInvokeFunction(args: any[], abortController: AbortController, isEnchantBypassEnabled: boolean) {
         for (let i = 0; i < args.length; i++) {
             if (isSensitiveType(args[i], isEnchantBypassEnabled)) {
                 args[i] = null
@@ -49,19 +49,19 @@ export class ConsoleDetectBypass extends AbstractTool {
             },
         });
         hooker.hookMethod(console, "debug", {
-            beforeMethodInvoke: (args, abortController) => this.LogsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
+            beforeMethodInvoke: (args, abortController) => ConsoleDetectBypass.logsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
         })
         hooker.hookMethod(console, "log", {
-            beforeMethodInvoke: (args, abortController) => this.LogsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
+            beforeMethodInvoke: (args, abortController) => ConsoleDetectBypass.logsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
         });
         hooker.hookMethod(console, "info", {
-            beforeMethodInvoke: (args, abortController) => this.LogsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
+            beforeMethodInvoke: (args, abortController) => ConsoleDetectBypass.logsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
         });
         hooker.hookMethod(console, "warn", {
-            beforeMethodInvoke: (args, abortController) => this.LogsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
+            beforeMethodInvoke: (args, abortController) => ConsoleDetectBypass.logsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
         });
         hooker.hookMethod(console, "error", {
-            beforeMethodInvoke: (args, abortController) => this.LogsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
+            beforeMethodInvoke: (args, abortController) => ConsoleDetectBypass.logsBeforeMethodInvokeFunction(args, abortController, config.enchantConsoleDetectBypass)
         });
         hooker.hookMethod(console, "dir", {
             beforeMethodInvoke(_args, abortController) {

@@ -1,4 +1,4 @@
-import { type Hooker ,FastUtils} from "js-hooker";
+import { type Hooker, FastUtils } from "js-hooker";
 import { type PreHookOption } from "../../types";
 import { AbstractTool } from "../classes/abstractTool";
 export class BlockConsoleOutput extends AbstractTool {
@@ -15,13 +15,13 @@ export class BlockConsoleOutput extends AbstractTool {
             beforeMethodInvoke: this.rejectAllInvoke,
             id: "toolBlockConsoleExec"
         });
-        FastUtils.hookAbortMethodExecute(hooker,console,"debug","sync");
-        FastUtils.hookAbortMethodExecute(hooker,console,"info","sync");
-        FastUtils.hookAbortMethodExecute(hooker,console,"warn","sync");
-        FastUtils.hookAbortMethodExecute(hooker,console,"error","sync");
-        FastUtils.hookAbortMethodExecute(hooker,console,"dir","sync");
-        FastUtils.hookAbortMethodExecute(hooker,console,"dirxml","sync");
-        FastUtils.hookAbortMethodExecute(hooker,console,"clear","sync");
+        FastUtils.hookAbortMethodExecute(hooker, console, "debug", "sync");
+        FastUtils.hookAbortMethodExecute(hooker, console, "info", "sync");
+        FastUtils.hookAbortMethodExecute(hooker, console, "warn", "sync");
+        FastUtils.hookAbortMethodExecute(hooker, console, "error", "sync");
+        FastUtils.hookAbortMethodExecute(hooker, console, "dir", "sync");
+        FastUtils.hookAbortMethodExecute(hooker, console, "dirxml", "sync");
+        FastUtils.hookAbortMethodExecute(hooker, console, "clear", "sync");
     }
     override get preHookMethodList(): PreHookOption[] {
         return [

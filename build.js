@@ -56,7 +56,7 @@ esbuild.buildSync({
     charset: "utf8",
     platform: "browser"
 });
-//字符串检测处理
+//iframe字符串检测
 esbuild.buildSync({
     entryPoints: ["./src/preload/stringDetectBypassIframeInjector.ts"],
     bundle: true,

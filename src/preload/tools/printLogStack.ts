@@ -1,8 +1,8 @@
-import {type Hooker} from "js-hooker"
+import { type Hooker } from "js-hooker"
 import type { PreHookOption } from "../../types";
 import { AbstractTool } from "../classes/abstractTool";
 export class PrintLogStack extends AbstractTool {
-    private backupCaptureStackTrace=Error.captureStackTrace
+    private backupCaptureStackTrace = Error.captureStackTrace
     private appendStackItem(args: any[]) {
         const obj = { stack: null }
         this.backupCaptureStackTrace!(obj);
@@ -25,37 +25,37 @@ export class PrintLogStack extends AbstractTool {
             beforeMethodInvoke: this.appendStackItem.bind(this)
         });
     }
-     override get preHookMethodList(): PreHookOption[] {
+    override get preHookMethodList(): PreHookOption[] {
         return [
             {
                 parent: console,
                 methodName: "debug",
                 id: "pre#console.debug",
-                type:"method"
+                type: "method"
             },
             {
                 parent: console,
                 methodName: "log",
                 id: "pre#console.log",
-                type:"method"
+                type: "method"
             },
             {
                 parent: console,
                 methodName: "info",
                 id: "pre#console.info",
-                type:"method"
+                type: "method"
             },
             {
                 parent: console,
                 methodName: "warn",
                 id: "pre#console.warn",
-                type:"method"
+                type: "method"
             },
             {
                 parent: console,
                 methodName: "error",
                 id: "pre#console.error",
-                type:"method"
+                type: "method"
             }
         ]
     }
