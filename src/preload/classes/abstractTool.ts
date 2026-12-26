@@ -20,7 +20,7 @@ export abstract class AbstractTool {
      * 当配置加载完成且工具被启用时执行
      * @param config 配置
      */
-    abstract onMount(config: ExtensionConfig, hooker: Hooker): void
+    abstract onMount(config: ExtensionConfig | null, hooker: Hooker): void
     /**
      * 当配置加载完成但工具未被启用时执行
      */
@@ -29,6 +29,12 @@ export abstract class AbstractTool {
      *是否支持Worker 
      */
     get isSupportWorker(): boolean {
+        return true;
+    }
+    /**
+     * 是否强制注入iframe
+     */
+    get isSupportIframe(): boolean {
         return true;
     }
 }

@@ -2,6 +2,17 @@ import { DefaultExtensionConfig, type ExtensionConfig, languageLocations, type U
 import { messageHandle, rightClickMenuHandle } from "./handle.js";
 import { sendDaemonEvent } from "./util.js";
 let config: ExtensionConfig | {} = {};
+const iframeStringDetectBypassScriptList: chrome.scripting.RegisteredContentScript[] = [
+    {
+        id: "iframeStringDetectBypassSscript",
+        allFrames: true,
+        matches: ["http://*/*", "https://*/*"],
+        js: ["preloadStringBypassInject.js"],
+        runAt: "document_start",
+        matchOriginAsFallback: true,
+        world: "MAIN"
+    }
+]
 // 消息事件
 chrome.runtime.onMessage.addListener(messageHandle);
 if (!chrome.contextMenus.onClicked.hasListener(rightClickMenuHandle)) {
@@ -15,6 +26,10 @@ chrome.runtime.onInstalled.addListener(async (detail) => {
         chrome.storage.local.set(mergedConfig);
         //保证同步
         updateAcceptLanguageRule(mergedConfig.changeLanguageLocation);
+        //更新后会清空动态注册脚本 根据配置恢复注册
+        if (mergedConfig.stringDetectBypass) {
+            chrome.scripting.registerContentScripts(iframeStringDetectBypassScriptList).catch(e => console.log(e))
+        }
         const removeCsp = mergedConfig.removeCsp;
         chrome.declarativeNetRequest.updateEnabledRulesets({
             [removeCsp ? "enableRulesetIds" : "disableRulesetIds"]: ["removeCsp"]
@@ -31,6 +46,11 @@ chrome.runtime.onInstalled.addListener(async (detail) => {
 chrome.runtime.onStartup.addListener(() => {
     chrome.storage.local.get(null).then(async (value) => {
         const mergedConfig = { ...DefaultExtensionConfig, ...value };
+        if (mergedConfig.stringDetectBypass) {
+            chrome.scripting.registerContentScripts(iframeStringDetectBypassScriptList).catch(e => console.log(e))
+        } else {
+            chrome.scripting.unregisterContentScripts({ ids: ["iframeStringDetectBypassSscript"] }).catch(e => console.log(e))
+        }
         mergedConfig.enableContextMenu ? setupContextMenu() : teardownContextMenu();
         updateAcceptLanguageRule(mergedConfig.changeLanguageLocation)
         const removeCsp = mergedConfig.removeCsp;
@@ -73,19 +93,20 @@ chrome.storage.local.onChanged.addListener(change => {
 });
 //为所有页面注入ipc
 chrome.webNavigation.onCommitted.addListener(async (details) => {
-    if (details.frameId !== 0 || details.url.startsWith("chrome") || details.url === "about:blank") return
+    if (details.url.startsWith("chrome")) return
     // 如果配置为空 则加载
     if (Reflect.ownKeys(config).length === 0) {
         config = await chrome.storage.local.get(null);
     }
-    const workerPreloadUrl = chrome.runtime.getURL("/preloadWorker.js")
+    const workerPreloadUrl = (config as ExtensionConfig).injectWorker ? chrome.runtime.getURL("/preloadWorker.js") : ""
     chrome.scripting.executeScript({
         target: {
-            tabId: details.tabId
+            tabId: details.tabId,
+            frameIds: [details.frameId]
         },
         injectImmediately: true,
         world: chrome.scripting.ExecutionWorld.MAIN,
-        func: (config: ExtensionConfig, preloadUrl: string) => {
+        func: (config: ExtensionConfig, preloadUrl: string, isSubFrame: boolean, extensionId: string) => {
             Reflect.defineProperty(window, "kyouka-ipc", {
                 enumerable: false,
                 configurable: true,
@@ -96,11 +117,17 @@ chrome.webNavigation.onCommitted.addListener(async (details) => {
                     },
                     getWorkerPreloadUrl() {
                         return preloadUrl
+                    },
+                    isSubFrame() {
+                        return isSubFrame
+                    },
+                    getExtensionId() {
+                        return extensionId
                     }
                 }
             })
         },
-        args: [config as ExtensionConfig, workerPreloadUrl]
+        args: [config as ExtensionConfig, workerPreloadUrl, details.frameId !== 0, chrome.runtime.id]
     }).catch(e => console.log(e))
 });
 chrome.notifications.onClicked.addListener(async (notificationId: string) => {
@@ -119,6 +146,14 @@ function onSettingChange(change: { [key: string]: chrome.storage.StorageChange; 
             chrome.declarativeNetRequest.updateEnabledRulesets({
                 [removeCsp ? "enableRulesetIds" : "disableRulesetIds"]: ["removeCsp"]
             })
+            break
+        case "stringDetectBypass":
+            //开关gui
+            if (change.stringDetectBypass!.newValue as boolean) {
+                chrome.scripting.registerContentScripts(iframeStringDetectBypassScriptList).catch((e) => console.log(e));
+            } else {
+                chrome.scripting.unregisterContentScripts({ ids: ["iframeStringDetectBypassSscript"] }).catch(e => console.log(e));
+            }
             break
         case "disableFont":
             //禁用字体
@@ -279,7 +314,7 @@ async function checkUpdate() {
                 type: "basic",
                 iconUrl: chrome.runtime.getURL("./icons/icon128.png")
             })
-        }else{
+        } else {
             console.log("Current is latest version");
         }
     } catch (error) {

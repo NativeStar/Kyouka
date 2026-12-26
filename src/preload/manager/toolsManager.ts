@@ -39,9 +39,11 @@ export class ToolManager {
     constructor(hooker: Hooker) {
         this.hooker = hooker;
         this.runningInWorker = isRunningInWorker();
+        const isInIframe = globalThis.self !== globalThis.top
         const tools: AbstractTool[] = Object.values(this.toolsConfigList);
         this.preHooksMethodList = tools.flatMap(toolInstance => {
             if (!toolInstance.isSupportWorker && this.runningInWorker) return [];
+            if (!toolInstance.isSupportIframe && isInIframe) return [];
             return toolInstance.preHookMethodList;
         });
         //preHook
@@ -64,20 +66,21 @@ export class ToolManager {
     }
     initWithConfig(config: ExtensionConfig) {
         const toolKeys = Object.keys(this.toolsConfigList) as (keyof typeof this.toolsConfigList)[];
+        const isInIframe = globalThis.self !== globalThis.top
         for (const key of toolKeys) {
             //目前只有这个不是bool 暂时应付下
             if (key === "changeLanguageLocation") {
                 config[key] !== "unset" && this.toolsConfigList[key].onMount(config, this.hooker);
                 continue
             }
+            const toolInstance = this.toolsConfigList[key];
+            if (isInIframe && !toolInstance.isSupportIframe) continue
             // 初始化工具
             if (config[key]) {
                 // this.toolsConfigList[key].onMount(config as never, this.hooker);
-                const toolInstance = this.toolsConfigList[key];
                 if (!toolInstance.isSupportWorker && this.runningInWorker) continue
                 toolInstance.onMount(config as never, this.hooker);
             } else {
-                const toolInstance = this.toolsConfigList[key];
                 if (!toolInstance.isSupportWorker && this.runningInWorker) continue
                 toolInstance.onUnmount();
             }

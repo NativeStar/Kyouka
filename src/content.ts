@@ -11,6 +11,14 @@ async function injectGuiScript() {
     initEventHandler();
 }
 function init() {
+    document.dispatchEvent(new CustomEvent("kyouka-preload-cfg", { detail: chrome.runtime.id }))
+    document.addEventListener("kyouka-sp-init", () => {
+        document.dispatchEvent(new CustomEvent("kyouka-preload-cfg", { detail: chrome.runtime.id }))
+    })
+    if (globalThis.self !== globalThis.top) {
+        // 不对iframe提供gui
+        return
+    }
     if (document.body) {
         injectGuiScript();
         return
@@ -23,8 +31,8 @@ function init() {
     });
     observer.observe(document.documentElement, { childList: true, subtree: true });
 }
-function checkApiSupport(apiName: string) { 
-    if(apiName in window){
+function checkApiSupport(apiName: string) {
+    if (apiName in window) {
         return true;
     }
     alert(`当前浏览器不支持${apiName}`);
@@ -44,7 +52,7 @@ function initEventHandler() {
         const detail: string = (e as CustomEvent).detail;
         switch (detail) {
             case "injectCssByExtension":
-                if(!checkApiSupport("showOpenFilePicker")) return
+                if (!checkApiSupport("showOpenFilePicker")) return
                 showOpenFilePicker().then(files => {
                     const targetFile = files[0];
                     if (!targetFile) return
@@ -68,7 +76,7 @@ function initEventHandler() {
                 alert("执行完成");
                 break
             case "siteDataSnapshot":
-                if(!checkApiSupport("showSaveFilePicker")) return
+                if (!checkApiSupport("showSaveFilePicker")) return
                 if ((await indexedDB.databases()).length > 0) {
                     if (!confirm("该页面使用了IndexedDB保存数据 但扩展不支持处理此类数据 恢复后可能出现异常\n确定继续?")) return
                 }
@@ -119,7 +127,7 @@ function initEventHandler() {
                 }).catch(() => { });
                 break
             case "sub:siteDataSnapshot":
-                if(!checkApiSupport("showOpenFilePicker")) return
+                if (!checkApiSupport("showOpenFilePicker")) return
                 showOpenFilePicker().then(files => {
                     const targetFile = files[0];
                     if (!targetFile) return

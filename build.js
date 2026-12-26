@@ -56,6 +56,15 @@ esbuild.buildSync({
     charset: "utf8",
     platform: "browser"
 });
+//字符串检测处理
+esbuild.buildSync({
+    entryPoints: ["./src/preload/stringDetectBypassIframeInjector.ts"],
+    bundle: true,
+    outfile: "./dist/preloadStringBypassInject.js",
+    minify: true,
+    charset: "utf8",
+    platform: "browser"
+});
 //其他
 esbuild.buildSync({
     entryPoints: ["./src/content.ts", "./src/service/daemon.ts"],

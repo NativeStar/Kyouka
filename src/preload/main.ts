@@ -11,9 +11,9 @@ const originObjectsRef = Hooker.getOriginReference();
 async function init() {
     const originObjectsRef = Hooker.getOriginReference();
     //等待ipc
-    for (let index = 0; index < 250; index++) {
+    for (let index = 0; index < 350; index++) {
         if (!Reflect.has(window, "kyouka-ipc")) {
-            await new originObjectsRef.Promise(resolve => setTimeout(resolve, 20));
+            await new originObjectsRef.Promise(resolve => setTimeout(resolve, 3));
             continue
         }
         break
@@ -27,22 +27,26 @@ async function init() {
         return
     }
     config = ipc.getConfig();
+    hooker.updateInternalSymbol(ipc.getExtensionId())
     workerPreloadScriptUrl = ipc.getWorkerPreloadUrl();
     //unmount ipc
     Reflect.deleteProperty(window, "kyouka-ipc");
-    //利用自身来得早优势 将原始方法引用设置到window以便gui调用 不然gui就得吃已经挨过hook的函数了
-    Reflect.defineProperty(window, "kyouka-hooker", {
-        value: hooker,
-        writable: false,
-        enumerable: false,
-        configurable: true
-    });
-    Reflect.defineProperty(window, "kyouka-backup-object", {
-        enumerable: false,
-        configurable: true,
-        writable: false,
-        value: originObjectsRef
-    });
+    if (!ipc.isSubFrame()) {
+        //利用自身来得早优势 将原始方法引用设置到window以便gui调用 不然gui就得吃已经挨过hook的函数了
+        // 没必要对iframe提供
+        Reflect.defineProperty(window, "kyouka-hooker", {
+            value: hooker,
+            writable: false,
+            enumerable: false,
+            configurable: true
+        });
+        Reflect.defineProperty(window, "kyouka-backup-object", {
+            enumerable: false,
+            configurable: true,
+            writable: false,
+            value: originObjectsRef
+        });
+    }
     initConfig();
 }
 init();

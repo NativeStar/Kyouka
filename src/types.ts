@@ -33,6 +33,8 @@ export type ExtensionConfig = typeof DefaultExtensionConfig;
 export type IpcObject = {
     getConfig: () => ExtensionConfig
     getWorkerPreloadUrl: () => string
+    isSubFrame:()=> boolean
+    getExtensionId: () => string
 }
 export type PreHookOption = {
     parent: any

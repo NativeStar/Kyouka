@@ -8,3 +8,10 @@ test.html
 /testWorker.js
 /testWorker2.js
 testUserScript.js
+/analysis
+src/service/daemon.ts
+console_detection_an.md
+devmp.md
+hook_tools_detection.md
+pass.md
+vmp_an.md
