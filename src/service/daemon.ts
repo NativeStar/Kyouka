@@ -98,6 +98,7 @@ chrome.webNavigation.onCommitted.addListener(async (details) => {
     if (Reflect.ownKeys(config).length === 0) {
         config = await chrome.storage.local.get(ConfigKeys);
     }
+    console.log(details);
     const workerPreloadUrl = (config as ExtensionConfig).injectWorker ? chrome.runtime.getURL("/preloadWorker.js") : ""
     chrome.scripting.executeScript({
         target: {
@@ -106,8 +107,9 @@ chrome.webNavigation.onCommitted.addListener(async (details) => {
         },
         injectImmediately: true,
         world: chrome.scripting.ExecutionWorld.MAIN,
-        func: (config: ExtensionConfig, preloadUrl: string, isSubFrame: boolean, extensionId: string) => {
-            Reflect.defineProperty(window, "kyouka-ipc", {
+        func: (config: ExtensionConfig, preloadUrl: string, extensionId: string) => {
+            if (Reflect.has(globalThis, "kyouka-ipc")) return
+            Reflect.defineProperty(globalThis, "kyouka-ipc", {
                 enumerable: false,
                 configurable: true,
                 writable: false,
@@ -118,17 +120,14 @@ chrome.webNavigation.onCommitted.addListener(async (details) => {
                     getWorkerPreloadUrl() {
                         return preloadUrl
                     },
-                    isSubFrame() {
-                        return isSubFrame
-                    },
                     getExtensionId() {
                         return extensionId
                     }
                 }
             })
         },
-        args: [config as ExtensionConfig, workerPreloadUrl, details.frameId !== 0, chrome.runtime.id]
-    }).catch(e => console.log(e))
+        args: [config as ExtensionConfig, workerPreloadUrl, chrome.runtime.id]
+    }).catch(e => console.log(e));
 });
 chrome.notifications.onClicked.addListener(async (notificationId: string) => {
     if (notificationId === "updateNotification") {

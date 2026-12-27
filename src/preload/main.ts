@@ -30,10 +30,11 @@ async function init() {
     hooker.updateInternalSymbol(ipc.getExtensionId())
     workerPreloadScriptUrl = ipc.getWorkerPreloadUrl();
     //unmount ipc
-    Reflect.deleteProperty(window, "kyouka-ipc");
-    if (!ipc.isSubFrame()) {
+    Reflect.deleteProperty(window, "kyouka-ipc")
+    if (!(globalThis.self !== globalThis.top)) {
         //利用自身来得早优势 将原始方法引用设置到window以便gui调用 不然gui就得吃已经挨过hook的函数了
         // 没必要对iframe提供
+        console.log("inject backup");
         Reflect.defineProperty(window, "kyouka-hooker", {
             value: hooker,
             writable: false,
