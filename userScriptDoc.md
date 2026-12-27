@@ -16,7 +16,8 @@ export const KyoukaScriptMetadata = {
     description: "demoDescription",//脚本描述
     versionCode: 1,//脚本版本号 用于降级安装时发出提醒
     versionName: "1.0.0",//脚本版本名(会对外显示)
-    scope: ["*://*/*"]//脚本作用域
+    scope: ["*://*/*"],//脚本作用域
+    allFrames:false//是否将脚本注入iframe 可留空(默认值false)
 };
 ```
 
