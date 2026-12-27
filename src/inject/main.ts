@@ -62,10 +62,11 @@ async function init() {
 
     });
     setMenuElement(menuContainer);
+    //等待preload设置干净的OriginObject
     await waitOriginObject();
     hooker = getHooker();
+    document.dispatchEvent(new CustomEvent(`${extensionId}-response`, { detail: { type: "waitRemoteInit" } }));
     initDom(menuShadowRoot);
-    //等待preload设置干净的OriginObject
 }
 function initDom(shadow: ShadowRoot) {
     const titleBar = shadow.getElementById("menuTitleBar") as HTMLDivElement;

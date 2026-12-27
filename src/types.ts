@@ -144,12 +144,13 @@ export const languageLocations: {
     }
 }
 export interface UserScriptMetadata {
-    name: string,
-    id: string,
-    description: string,
-    versionCode: number,
-    versionName: string,
+    name: string
+    id: string
+    description: string
+    versionCode: number
+    versionName: string
     scope: string[]
+    allFrames?: boolean
 }
 export interface UserScriptPersist extends UserScriptMetadata {
     code: string

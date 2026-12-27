@@ -98,7 +98,6 @@ chrome.webNavigation.onCommitted.addListener(async (details) => {
     if (Reflect.ownKeys(config).length === 0) {
         config = await chrome.storage.local.get(ConfigKeys);
     }
-    console.log(details);
     const workerPreloadUrl = (config as ExtensionConfig).injectWorker ? chrome.runtime.getURL("/preloadWorker.js") : ""
     chrome.scripting.executeScript({
         target: {
@@ -293,7 +292,8 @@ async function ensureUserScripts() {
                     world: "MAIN",
                     js: [{ code: script.code }],
                     matches: script.scope,
-                    runAt: "document_end",
+                    runAt: "document_start",
+                    allFrames:script.allFrames??false
                 }])
             }
         }

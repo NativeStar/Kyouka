@@ -25,7 +25,8 @@ function parseUserScriptMetadata(props: (Property | SpreadElement)[]): UserScrip
         description: null,
         versionCode: null,
         versionName: null,
-        scope: []
+        scope: [],
+        allFrames:false
     }
     Reflect.setPrototypeOf(metadata, null);
     for (const prop of props) {

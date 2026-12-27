@@ -77,7 +77,7 @@ export class UserScriptManager {
                 id: currentScript.id,
                 world: "MAIN",
                 js: [{ code: currentScript.code }],
-                runAt: "document_end",
+                runAt: "document_start",
                 matches: currentScript.scope
             }
         ]);
@@ -150,7 +150,8 @@ export class UserScriptManager {
                 matches: metadata.scope,
                 js: [{ code: wrappedCode }],
                 world: "MAIN",
-                runAt: "document_end"
+                runAt: "document_start",
+                allFrames: metadata.allFrames ?? false
             }
         ]);
         await chrome.storage.local.set({
