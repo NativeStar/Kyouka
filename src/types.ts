@@ -1,5 +1,5 @@
 import { type HookType } from "js-hooker";
-export const VERSION_CODE = 3;
+export const VERSION_CODE = 4;
 export const ConfigKeys = [
     "removeCsp",
     "bypassConsoleDetect",
