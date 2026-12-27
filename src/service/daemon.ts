@@ -1,4 +1,4 @@
-import { DefaultExtensionConfig, type ExtensionConfig, languageLocations, type UserScriptPersist, VERSION_CODE } from "../types.js";
+import { ConfigKeys, DefaultExtensionConfig, type ExtensionConfig, languageLocations, type UserScriptPersist, VERSION_CODE } from "../types.js";
 import { messageHandle, rightClickMenuHandle } from "./handle.js";
 import { sendDaemonEvent } from "./util.js";
 let config: ExtensionConfig | {} = {};
@@ -96,7 +96,7 @@ chrome.webNavigation.onCommitted.addListener(async (details) => {
     if (details.url.startsWith("chrome")) return
     // 如果配置为空 则加载
     if (Reflect.ownKeys(config).length === 0) {
-        config = await chrome.storage.local.get(null);
+        config = await chrome.storage.local.get(ConfigKeys);
     }
     const workerPreloadUrl = (config as ExtensionConfig).injectWorker ? chrome.runtime.getURL("/preloadWorker.js") : ""
     chrome.scripting.executeScript({

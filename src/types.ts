@@ -1,5 +1,25 @@
 import { type HookType } from "js-hooker";
 export const VERSION_CODE = 3;
+export const ConfigKeys = [
+    "removeCsp",
+    "bypassConsoleDetect",
+    "blockClipboardWrite",
+    "blockConsole",
+    "blockError",
+    "blockStringCodeExecute",
+    "stringDetectBypass",
+    "printStackInLogs",
+    "allowContextMenu",
+    "disableCacheApi",
+    "blockServiceWorker",
+    "blockStorageOperation",
+    "changeLanguageLocation",
+    "injectWorker",
+    "mockLocation",
+    "mockLocationConfig",
+    "enchantConsoleDetectBypass"
+
+]
 export const DefaultExtensionConfig = {
     removeCsp: false,
     bypassConsoleDetect: false,
@@ -33,7 +53,7 @@ export type ExtensionConfig = typeof DefaultExtensionConfig;
 export type IpcObject = {
     getConfig: () => ExtensionConfig
     getWorkerPreloadUrl: () => string
-    isSubFrame:()=> boolean
+    isSubFrame: () => boolean
     getExtensionId: () => string
 }
 export type PreHookOption = {
